@@ -75,7 +75,7 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 </style>
 <section id="levels" class="band" style="padding-bottom:0">
  <div class="wrap">
-  <div class="place"><button id="go-place">Find my level</button><p id="place-note">Read five sentences and take a short listening check to see where to start.</p></div>
+  <div class="place"><button id="go-place">Find my level</button><button id="go-shadow">Shadow a video</button><p id="place-note">Read five sentences and take a short listening check to see where to start.</p></div>
   <div class="scroll"><div class="lvrow" id="lvrow"></div></div>
  </div>
 </section>
@@ -84,6 +84,8 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 #chips{display:flex;gap:8px;padding:4px 0 6px}
 #chips button{flex:none;font-weight:700;font-size:16px}
 #chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#chips button.hl,#go-shadow{background:var(--diph);color:#fff;border-color:var(--diph);font-weight:700}
+#chips button.hl[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 #chips small{font-weight:400;color:var(--ok);margin-left:4px}
 .focus{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin:12px 0 18px}
 .pic{font-size:clamp(72px,14vw,128px);line-height:1}
@@ -253,7 +255,7 @@ function lessonsOf(n){
  if(n===3)D.pairs.forEach(p=>L.push({id:p.id,type:'pairs',label:p.title}));
  if(n===4)D.stress.forEach(s=>L.push({id:s.id,type:'stress',label:s.title}));
  if(n===5)D.flow.forEach(f=>L.push({id:f.id,type:'flow',label:f.title}));
- if(n===6){READ.forEach(r=>L.push({id:r.id,type:r.kind,label:r.title}));L.push({id:'shadow',type:'shadow',label:'Shadow a video'})}
+ if(n===6){L.push({id:'shadow',type:'shadow',label:'Shadow a video',hl:1});READ.forEach(r=>L.push({id:r.id,type:r.kind,label:r.title}))}
  return L}
 const done=id=>(st.prog[id]||0)>=.8;
 function renderLevels(){
@@ -263,7 +265,7 @@ function renderLevels(){
 }
 function renderChips(){
  if(st.view==='place'){$('chips').innerHTML='';return}
- $('chips').innerHTML=lessonsOf(st.level).map(l=>`<button data-ls="${l.id}" aria-pressed="${l.id===st.lesson}">${esc(l.label)}${done(l.id)?'<small>✓</small>':''}</button>`).join('');
+ $('chips').innerHTML=lessonsOf(st.level).map(l=>`<button data-ls="${l.id}" aria-pressed="${l.id===st.lesson}"${l.hl?' class="hl"':''}>${esc(l.label)}${done(l.id)?'<small>✓</small>':''}</button>`).join('');
 }
 
 /* ---------- word families ---------- */
@@ -527,6 +529,7 @@ document.addEventListener('click',e=>{
  if(d.ans!=null&&quiz){answer(d.ans);return}
  if(b.id==='q-next'){quiz.i++;if(quiz.i>=quiz.n){st.prog[st.lesson]=Math.max(st.prog[st.lesson]||0,quiz.score/quiz.n)}render();if(quiz.i<quiz.n){const r=quiz.rounds[quiz.i];speak(r.stress?(r.stress.say||r.stress.w):r.ans)}return}
  if(b.id==='go-place'){startPlace();return}
+ if(b.id==='go-shadow'){st.level=6;st.lesson='shadow';st.view='lesson';quiz=null;render();$('chips').scrollIntoView({block:'start',behavior:'smooth'});return}
  if(d.pl){const r=pl.listen[pl.i];if(!r.got){r.got=d.pl;render()}return}
  if(b.id==='pl-next'){pl.i++;if(pl.i>=pl.listen.length)pl.step='speak';render();if(pl.step==='listen')speak(pl.listen[pl.i].ans);return}
  if(d.rate){const [i,j]=d.rate.split(':').map(Number);pl.sent[i].score=[1,.5,0][j];render();return}
