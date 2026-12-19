@@ -80,7 +80,7 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 </style>
 <section id="levels" class="band" style="padding-bottom:0">
  <div class="wrap">
-  <div class="place"><button id="go-place">Find my level</button><button id="go-shadow">Shadow a video</button><p id="place-note">Read five sentences and take a short listening check to see where to start.</p></div>
+  <div class="place"><button id="go-place">Find my level</button><p id="place-note">Read five sentences and take a short listening check to see where to start.</p></div>
   <div class="scroll"><div class="lvrow" id="lvrow"></div></div>
  </div>
 </section>
@@ -133,6 +133,7 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 </style>
 <main class="band">
  <div class="wrap">
+  <div id="tabhead"></div>
   <div class="scroll"><div id="chips"></div></div>
   <div id="view"></div>
  </div>
@@ -174,6 +175,25 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;padding:0;list-style:none;margin:8px 0}
 .tips li{padding-left:22px;position:relative}.tips li::before{content:"●";color:var(--long);position:absolute;left:0;font-size:12px;top:5px}
 </style>
+<style>
+#me h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.prog{display:grid;gap:8px;margin:10px 0 18px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px}
+.prow b{font-size:17px}.prow small{color:var(--soft);font-size:14px}.prow .bar{grid-column:1/3}.prow em{font-style:normal;font-weight:700;color:var(--ok)}
+.mebtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.mebtns button{font-weight:700}
+#me .legend{margin:6px 0 14px}#me .legend li{border:2px solid var(--line)}
+</style>
+<section id="me" class="band">
+ <div class="wrap">
+  <h2>My progress</h2>
+  <p class="tip" id="me-start"></p>
+  <div class="mebtns"><button id="go-place2" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">Find my level</button><button id="me-acct" hidden>Sign in to save progress</button></div>
+  <div class="prog" id="me-prog"></div>
+  <h3 class="sub">Colour key</h3>
+  <ul class="legend"><li class="short">short vowel</li><li class="long">long vowel</li><li class="diph">gliding vowel</li><li class="rvow">vowel + r</li><li class="cons">consonant</li><li class="silent">silent</li></ul>
+  <h3 class="sub">Voice</h3><p class="say" id="me-voice"></p>
+ </div>
+</section>
 <section id="guide" class="band">
  <div class="wrap">
   <h2>How to practise: 15 minutes a day</h2>
@@ -241,6 +261,28 @@ footer p{margin:4px 0;max-width:90ch}
 .mcard .link{border:0;background:none;color:var(--long);text-decoration:underline;padding:0;min-height:32px;justify-self:start}
 #acct-msg{min-height:1.4em;margin:0;font-weight:700}
 </style>
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:4px max(6px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+nav.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:640px}
+nav.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--soft);padding:6px 2px;min-height:56px;border-radius:12px}
+nav.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--ink);background:var(--card)}
+nav.tabs button.sp{color:var(--diph)}nav.tabs button.sp[aria-current=page]{background:var(--diph);color:#fff}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body:not([data-tab=learn]) #levels{display:none}
+body[data-tab=sounds] main,body[data-tab=me] main{display:none}
+body:not([data-tab=sounds]) #chart{display:none}
+body:not([data-tab=me]) #me,body:not([data-tab=me]) #guide,body:not([data-tab=me]) footer{display:none}
+body:not([data-tab=learn]) header .legend{display:none}
+#tabhead h2{font-size:clamp(28px,4vw,40px);margin:0 0 4px}#tabhead p{margin:0 0 10px;color:var(--soft)}
+</style>
+<nav class="tabs" aria-label="Sections"><div>
+ <button data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Learn</button>
+ <button data-tab="practise"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Practise</button>
+ <button data-tab="speak" class="sp"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak</button>
+ <button data-tab="sounds"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg>Sounds</button>
+ <button data-tab="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
+</div></nav>
 <div id="acct" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="acct-h">
  <div class="mcard">
   <div id="acct-out">
@@ -276,12 +318,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYM={none:['no h','no h'],i:['ɪ','ɪ'],ii:['iː','iː'],e:['ɛ','e'],ae:['æ','æ'],uh:['ʌ','ʌ'],lot:['ɑ','ɒ'],aw:['ɔ','ɔː'],u:['ʊ','ʊ'],uu:['uː','uː'],schwa:['ə','ə'],er:['ɝ','ɜː'],ar:['ɑr','ɑː'],or:['ɔr','ɔː'],bath:['æ','ɑː'],ei:['eɪ','eɪ'],ai:['aɪ','aɪ'],oi:['ɔɪ','ɔɪ'],au:['aʊ','aʊ'],ou:['oʊ','əʊ'],ear:['ɪr','ɪə'],air:['ɛr','eə'],
  p:['p','p'],b:['b','b'],t:['t','t'],d:['d','d'],k:['k','k'],g:['g','g'],f:['f','f'],v:['v','v'],th:['θ','θ'],dh:['ð','ð'],s:['s','s'],z:['z','z'],sh:['ʃ','ʃ'],zh:['ʒ','ʒ'],ch:['tʃ','tʃ'],j:['dʒ','dʒ'],h:['h','h'],m:['m','m'],n:['n','n'],ng:['ŋ','ŋ'],l:['l','l'],r:['r','r'],w:['w','w'],y:['j','j']};
-D.levels.push({n:6,name:'Reading and shadowing',desc:'Long paragraphs and real interviews.'});
+D.levels.push({n:6,name:'Speak',desc:'Shadow videos, stories and conversations.'},{n:7,name:'Listening practice',desc:'Minimal pairs: hear the difference.'});
+D.levels[2].desc='Vowel + r, th, l/r, v/w, ng, endings and silent letters.';
 const READ=D.read;
 const DIG=['squ','sh','ch','th','wh','ph','kn','wr','qu'];
-let st={acc:'us',level:1,lesson:'a-t',focus:null,prog:{},start:null,view:'lesson'};
+let st={tab:'learn',acc:'us',level:1,lesson:'a-t',focus:null,prog:{},start:null,view:'lesson'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('sbs')||'{}'))}catch(e){}
-const save=()=>{cloudSoon();try{localStorage.setItem('sbs',JSON.stringify({tkSlow:st.tkSlow,yt:st.yt,chunk:st.chunk,acc:st.acc,level:st.level,lesson:st.lesson,prog:st.prog,start:st.start}))}catch(e){}};
+const save=()=>{cloudSoon();try{localStorage.setItem('sbs',JSON.stringify({tab:st.tab,tkSlow:st.tkSlow,yt:st.yt,chunk:st.chunk,acc:st.acc,level:st.level,lesson:st.lesson,prog:st.prog,start:st.start}))}catch(e){}};
 const sym=id=>(SYM[id]||['',''])[st.acc==='us'?0:1];
 const ipaOf=w=>{const x=D.ipa[w.toLowerCase()];return x&&x[st.acc]?'/'+x[st.acc]+'/':''};
 const pick=v=>v&&typeof v==='object'?v[st.acc]:v;
@@ -418,7 +461,7 @@ function mouthsInit(){document.querySelectorAll('svg.mouth').forEach(s=>{if(!s.i
 /* ---------- lesson lists ---------- */
 function lessonsOf(n){
  const L=D.lessons.filter(l=>l.level===n).map(l=>({id:l.id,type:'fam',label:l.title_override||((l.onset_lesson?l.words.slice(0,3).map(w=>w[0]).join(' / ')+' + ':'')+l.parts.map(p=>p[0]).join(l.onset_lesson?'':' + '))}));
- if(n===3)D.pairs.forEach(p=>L.push({id:p.id,type:'pairs',label:p.title}));
+ if(n===7)D.pairs.forEach(p=>L.push({id:p.id,type:'pairs',label:p.title}));
  (D.sort||[]).filter(x=>x.level===n).forEach(x=>L.push({id:x.id,type:'sort',label:x.title}));
  if(n===4)D.stress.forEach(s=>L.push({id:s.id,type:'stress',label:s.title}));
  if(n===5)D.flow.forEach(f=>L.push({id:f.id,type:'flow',label:f.title}));
@@ -426,7 +469,7 @@ function lessonsOf(n){
  return L}
 const done=id=>(st.prog[id]||0)>=.8;
 function renderLevels(){
- $('lvrow').innerHTML=D.levels.map(l=>{const ls=lessonsOf(l.n);const pc=Math.round(100*ls.filter(x=>done(x.id)).length/ls.length);
+ $('lvrow').innerHTML=D.levels.filter(l=>l.n<=5).map(l=>{const ls=lessonsOf(l.n);const pc=Math.round(100*ls.filter(x=>done(x.id)).length/ls.length);
   return `<button class="lv" data-lv="${l.n}" aria-pressed="${st.view!=='place'&&st.level===l.n}"><strong>Level ${l.n}</strong><span>${esc(l.name)}</span><small style="color:var(--soft);font-size:14px">${esc(l.desc)}</small><div class="bar"><i style="width:${pc}%"></i></div>${st.start===l.n?'<em class="tag">Start here</em>':''}</button>`}).join('');
  $('place-note').textContent=st.start?`Your suggested start: Level ${st.start}. You can retake the test any time.`:'Read five sentences and take a short listening check to see where to start.';
 }
@@ -659,6 +702,24 @@ function renderSounds(){
  $('sounds').innerHTML=`<div id="mview">${mouthBox(cur,kw,'/'+sym(cur)+'/ as in “'+kw+'”')}</div>`+G.map(([t,f])=>`<h3 class="shead">${t}</h3><div class="sgrid">${D.sounds.filter(f).map(s=>`<button class="snd" data-say="${esc(s[2])}" data-snd="${esc(s[0])}"><span class="k ${s[1]}">/${esc(sym(s[0]))}/</span><span class="kw">${esc(s[2])} <span style="color:var(--soft);font-weight:400">${esc(ipaOf(s[2]))}</span></span><span class="t">${esc(s[3])}</span></button>`).join('')}</div>`).join('');
 }
 
+
+const TABS={learn:null,practise:7,speak:6,sounds:null,me:null};
+const TABHEAD={practise:['Listening practice','Can you hear the difference? Pick a pair, look at the two mouths, then take the quiz.'],speak:['Speak smoothly','Shadow real interviews, read stories aloud and role-play conversations.']};
+function setTab(t,push){if(!(t in TABS))t='learn';const was=st.tab;st.tab=t;
+ if(t==='learn'&&st.level>5)st.level=st.lastLevel||1;
+ if(TABS[t]){if(st.level<=5)st.lastLevel=st.level;st.level=TABS[t]}
+ if(t!=='learn'&&st.view==='place')st.view='lesson';
+ if(push&&location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+ quiz=null;render();if(was!==t)window.scrollTo({top:0});}
+function renderTabs(){document.body.dataset.tab=st.tab;document.querySelectorAll('nav.tabs button').forEach(b=>b.toggleAttribute('aria-current',false)||b.dataset.tab===st.tab&&b.setAttribute('aria-current','page'));
+ const h=TABHEAD[st.tab];$('tabhead').innerHTML=h&&st.view!=='place'?`<h2>${esc(h[0])}</h2><p>${esc(h[1])}</p>`:'';
+ if(st.tab==='me')renderMe();}
+function renderMe(){
+ $('me-start').textContent=st.start?`Suggested start: Level ${st.start}. You can retake the test any time.`:'Not sure where to start? Take the short level test.';
+ $('me-prog').innerHTML=D.levels.map(l=>{const ls=lessonsOf(l.n);const dn=ls.filter(x=>done(x.id)).length;const pc=Math.round(100*dn/ls.length);
+  return `<button class="prow" data-lv="${l.n}"><span><b>${l.n<=5?'Level '+l.n+': ':''}${esc(l.name)}</b><br><small>${dn} of ${ls.length} done${st.start===l.n?' · start here':''}</small></span><em>${pc}%</em><div class="bar"><i style="width:${pc}%"></i></div></button>`}).join('');
+ $('me-voice').textContent=$('voice').textContent;const ab=$('acct-btn');$('me-acct').hidden=ab.hidden;$('me-acct').textContent=fbUser?'My account':'Sign in to save progress';}
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t in TABS&&t!==st.tab)setTab(t)});
 /* ---------- render & events ---------- */
 function render(){
  ['us','uk'].forEach(a=>$('acc-'+a).setAttribute('aria-pressed',st.acc===a));
@@ -675,7 +736,7 @@ function render(){
   if(meta.type==='talk')h=talkView(READ.find(x=>x.id===st.lesson));
   if(meta.type==='shadow')h=shadowView();}
  stopShadow();stopTalk();echoStop();clearInterval(loopT);loopOn=false;
- $('view').innerHTML=h;save();mouthsInit();
+ $('view').innerHTML=h;save();renderTabs();mouthsInit();
  if(st.view!=='place'&&st.lesson==='shadow'&&st.yt)loadYT(st.yt);
 }
 function answer(v){const r=quiz.rounds[quiz.i];if(r.got)return;r.got=v;if(v===r.ans)quiz.score++;
@@ -703,14 +764,16 @@ document.addEventListener('click',e=>{
  if(d.mouth){const sv=b.closest('.mouthbox').querySelector('svg');mAnimate(sv);if(d.mw)speak(d.mw);return}
  if(d.snd){st.msnd=d.snd;const kw=b.dataset.say;$('mview').innerHTML=mouthBox(d.snd,kw,'/'+sym(d.snd)+'/ as in “'+kw+'”');const sv=$('mview').querySelector('svg');mStatic(sv);mAnimate(sv);$('mview').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(d.slow!=null){speak(d.slow,true);return}
- if(d.lv&&b.id!=='pl-go'){st.level=+d.lv;st.view='lesson';quiz=null;st.focus=null;render();return}
+ if(d.tab&&b.closest('nav.tabs')){setTab(d.tab,true);return}
+ if(b.id==='go-place2'){st.tab='learn';history.replaceState(null,'','#learn');startPlace();window.scrollTo({top:0});return}
+ if(b.id==='me-acct'){$('acct-btn').click();return}
+ if(d.lv&&b.id!=='pl-go'){const n=+d.lv;st.tab=n<=5?'learn':n===6?'speak':'practise';history.replaceState(null,'','#'+st.tab);window.scrollTo({top:0});st.level=+d.lv;st.view='lesson';quiz=null;st.focus=null;render();return}
  if(d.ls){st.lesson=d.ls;quiz=null;st.focus=null;render();return}
  if(d.pick){st.focus=d.pick;speak(d.pick,false);render();return}
  if(b.id==='q-start'){makeQuiz(st.lesson);render();const r=quiz.rounds[0];speak(r.stress?(r.stress.say||r.stress.w):(r.say||r.ans));return}
  if(d.ans!=null&&quiz){answer(d.ans);return}
  if(b.id==='q-next'){quiz.i++;if(quiz.i>=quiz.n){st.prog[st.lesson]=Math.max(st.prog[st.lesson]||0,quiz.score/quiz.n)}render();if(quiz.i<quiz.n){const r=quiz.rounds[quiz.i];speak(r.stress?(r.stress.say||r.stress.w):(r.say||r.ans))}return}
  if(b.id==='go-place'){startPlace();return}
- if(b.id==='go-shadow'){st.level=6;st.lesson='shadow';st.view='lesson';quiz=null;render();$('chips').scrollIntoView({block:'start',behavior:'smooth'});return}
  if(d.pl){const r=pl.listen[pl.i];if(!r.got){r.got=d.pl;render()}return}
  if(b.id==='pl-next'){pl.i++;if(pl.i>=pl.listen.length)pl.step='speak';render();if(pl.step==='listen')speak(pl.listen[pl.i].ans);return}
  if(d.rate){const [i,j]=d.rate.split(':').map(Number);pl.sent[i].score=[1,.5,0][j];render();return}
@@ -756,7 +819,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='acct-form')return;e.preventDefault();if(!fauth)return;fauth.signInWithEmailAndPassword($('acct-email').value.trim(),$('acct-pass').value).then(()=>amsg('Signed in.')).catch(aerr)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('acct').hidden)$('acct').hidden=true});
-st.view='lesson';render();
+st.view='lesson';{const t=location.hash.slice(1);if(t in TABS)st.tab=t;if(st.tab==='learn'&&st.level>5)st.level=1;if(TABS[st.tab])st.level=TABS[st.tab]}render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
