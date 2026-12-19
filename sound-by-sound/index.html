@@ -104,10 +104,21 @@ header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
 .heard{margin:8px 0 0;font-weight:700;min-height:1.5em}
 .good{color:var(--ok)}.bad{color:var(--short)}
 @media(max-width:560px){.focus{grid-template-columns:1fr;text-align:center}.acts,.ipa{justify-content:center}}
-.mouthbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin:12px 0}
-.mouthbox h3{font-size:22px}svg.mouth{width:100%;height:auto;display:block}
-.pairm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}.pairm .mouthbox{grid-template-columns:1fr}
-@media(max-width:620px){.mouthbox{grid-template-columns:1fr}}
+.mouthbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;display:grid;gap:10px}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.mhead h3{font-size:22px}
+.mhead .main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.mviews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:end}
+.mviews figure{margin:0;text-align:center}.mviews svg{width:100%;height:auto;display:block;max-width:340px;margin:0 auto}
+.mviews figcaption{font-size:14px;color:var(--soft)}
+.mstep{margin:0;font-weight:700;font-size:18px;min-height:2.8em;color:var(--long)}
+.mrec{display:grid;gap:6px}.mm{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.mm .ml{font-weight:700}.mm .mv{font-size:15px}.mm .mv.w{grid-column:2/4}
+.mt{position:relative;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--line),var(--soft))}
+.mt b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--short);border:3px solid var(--bg)}
+.mt b.m0{background:var(--bg);border:3px solid var(--short)}
+.mscale{font-size:13px;color:var(--soft);margin:2px 0 0}
+.pairm{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+@media(max-width:520px){.mviews{grid-template-columns:1fr}.mviews svg{max-width:300px}.mm{grid-template-columns:4.2em minmax(0,1fr)}.mm .mv{grid-column:2}.mm .mv.w{grid-column:2}}
 .sgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
 .sgroup{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}.sgroup h3{font-size:24px;color:var(--short)}
 .sgroup .row2{margin-top:8px}.sgroup .row2 button{font-size:18px}
@@ -334,7 +345,7 @@ function refreshMic(){document.querySelectorAll('[data-mic]').forEach(b=>b.textC
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
 
 /* ---------- mouth diagrams ---------- */
-// Vowel targets: [open, spread(-1 round … 1 spread), tongue height, tongue front]; arrays of two = gliding vowel.
+// Vowel targets: [open, spread(-1 round … 1 spread), tongue height, tongue front]; two arrays = gliding vowel.
 const MV={i:[.25,.3,.75,.8],ii:[.12,.7,.95,.95],e:[.4,.35,.55,.8],ae:[.8,.6,.2,.85],uh:[.5,0,.4,.45],schwa:[.35,0,.5,.5],u:[.25,-.5,.75,.25],uu:[.12,-.95,.92,.15],
  lot:{us:[.85,0,.1,.25],uk:[.65,-.45,.2,.1]},aw:{us:[.65,-.3,.15,.15],uk:[.5,-.65,.35,.1]},
  er:{us:[.3,-.3,.55,.45,'r'],uk:[.35,0,.5,.5]},ar:{us:[[.85,0,.1,.2],[.3,-.3,.55,.45,'r']],uk:[.85,0,.1,.2]},or:{us:[[.5,-.6,.35,.15],[.3,-.35,.55,.45,'r']],uk:[.45,-.7,.4,.1]},
@@ -343,77 +354,122 @@ const MV={i:[.25,.3,.75,.8],ii:[.12,.7,.95,.95],e:[.4,.35,.55,.8],ae:[.8,.6,.2,.
  ou:{us:[[.4,-.55,.5,.25],[.15,-.9,.85,.15]],uk:[[.35,0,.5,.5],[.15,-.85,.8,.2]]},
  ear:{us:[[.25,.3,.75,.8],[.3,-.3,.55,.45,'r']],uk:[[.25,.3,.75,.8],[.35,0,.5,.5]]},
  air:{us:[[.4,.35,.55,.8],[.3,-.3,.55,.45,'r']],uk:[[.45,.35,.5,.8],[.4,.2,.5,.65]]}};
-// Consonant targets: [open, spread, tongue shape]
+// Consonants: [open, spread, tongue shape]
 const MC={p:[0,.1,'lips'],b:[0,.1,'lips'],m:[0,.1,'lips'],f:[.12,.15,'lipteeth'],v:[.12,.15,'lipteeth'],th:[.2,.2,'teeth'],dh:[.2,.2,'teeth'],
  t:[.22,.2,'ridge'],d:[.22,.2,'ridge'],n:[.22,.2,'ridge'],l:[.32,.2,'ridgeL'],s:[.1,.5,'ridgeS'],z:[.1,.5,'ridgeS'],sh:[.15,-.6,'post'],zh:[.15,-.6,'post'],ch:[.15,-.6,'post'],j:[.15,-.6,'post'],
  k:[.3,.1,'velar'],g:[.3,.1,'velar'],ng:[.3,.1,'velar'],h:[.45,.1,'rest'],w:[.1,-.95,'round'],r:[.25,-.4,'r'],y:[.15,.6,'palatal'],none:[.35,0,'rest']};
-const VOICED=new Set('b m v dh d n l z zh j g ng w r y'.split(' ')),NASAL=new Set(['m','n','ng']);
+const VOICED=new Set('b m v dh d n l z zh j g ng w r y'.split(' ')),NASAL=new Set(['m','n','ng']),STOP=new Set('p b t d k g'.split(' ')),AFF=new Set(['ch','j']),HISS=new Set('f v th dh s z sh zh h'.split(' '));
 const MTIP=Object.fromEntries(D.sounds.map(s=>[s[0],s[3]]));MTIP.none='No h: the vowel starts straight away.';
+const TONGUE={lips:'relaxed, resting low',lipteeth:'relaxed, resting low',teeth:'tip between your teeth',ridge:'tip presses the ridge behind your top teeth',ridgeL:'tip touches the ridge; air flows round the sides',
+ ridgeS:'tip close to the ridge, but not touching — a narrow gap for air',post:'front of tongue just behind the ridge, a bit further back',velar:'back of the tongue presses the soft roof at the back',
+ rest:'relaxed',round:'back of the tongue high',r:'tip curled up and back — touches nothing',palatal:'middle of the tongue high, near the roof'};
+const LIPS={lips:'pressed together',lipteeth:'top teeth rest on the bottom lip',round:'tight and round, like a kiss'};
 function mTargets(id){
- if(MC[id]){const [o,sp,sh]=MC[id];return [{o,sp,sh,v:VOICED.has(id),n:NASAL.has(id)}]}
+ if(MC[id]){const [o,sp,sh]=MC[id];return [{o,sp,sh,cons:id}]}
  let x=MV[id]||MV.schwa;if(!Array.isArray(x))x=x[st.acc];if(!Array.isArray(x[0]))x=[x];
- return x.map(a=>({o:a[0],sp:a[1],h:a[2],f:a[3],sh:a[4]==='r'?'rv':'vowel',v:true}));
+ return x.map(a=>({o:a[0],sp:a[1],h:a[2],f:a[3],sh:a[4]==='r'?'rv':'vowel'}));
 }
+const NEUTRAL={o:.3,sp:0,h:.5,f:.5,sh:'vowel'};
 const palY=x=>x<44?64:x<95?64-(x-44)*.27:x<125?50+(x-95)*.4:62;
 function mGeom(P){
- const dy=P.o*22,pro=Math.max(0,-P.sp)*6;let bx,by,tx,ty;
+ const dy=P.o*22,pro=Math.max(0,-P.sp)*7;let bx,by,tx,ty;
  if(P.sh==='vowel'||P.sh==='rv'){bx=118-P.f*55;by=112-P.h*50+dy*.6;tx=40;ty=92+dy*.8;if(P.sh==='rv'){tx=60;ty=66+dy*.3}}
  else{bx=96;by=96+dy*.5;tx=40;ty=92+dy*.8;
-  ({lips:()=>{},lipteeth:()=>{},teeth:()=>{tx=27;ty=73+dy*.4;bx=86;by=86},ridge:()=>{tx=44;ty=67;bx=88;by=84},ridgeL:()=>{tx=44;ty=67;bx=92;by=92},ridgeS:()=>{tx=47;ty=71;bx=84;by=80},
-    post:()=>{tx=53;ty=70;bx=72;by=68},velar:()=>{bx=112;by=66},rest:()=>{},round:()=>{bx=110;by=70},r:()=>{tx=60;ty=65;bx=95;by=82},palatal:()=>{bx=72;by=62}})[P.sh]?.();}
+  ({teeth:()=>{tx=27;ty=73+dy*.4;bx=86;by=86},ridge:()=>{tx=44;ty=67;bx=88;by=84},ridgeL:()=>{tx=44;ty=67;bx=92;by=92},ridgeS:()=>{tx=47;ty=71;bx=84;by=80},
+    post:()=>{tx=53;ty=70;bx=72;by=68},velar:()=>{bx=112;by=66},round:()=>{bx=110;by=70},r:()=>{tx=60;ty=65;bx=95;by=82},palatal:()=>{bx=72;by=62}})[P.sh]?.();}
  by=Math.max(by,palY(bx)+5);
- const W=46+P.sp*16,H=P.sh==='lips'?0:4+P.o*38+Math.max(0,-P.sp)*6;
- return {dy,pro,bx,by,tx,ty,W,H,o:P.o};
+ const W=56+P.sp*20,H=P.sh==='lips'?0:5+P.o*44+Math.max(0,-P.sp)*8;
+ return {dy,pro,bx,by,tx,ty,W,H,o:P.o,sp:P.sp};
 }
+const CONTACT={lips:[20,80,'lips touch'],lipteeth:[33,81,'teeth on lip'],teeth:[27,72,'between teeth'],ridge:[45,64,'touch here'],ridgeL:[45,64,'touch here'],ridgeS:[48,67,'almost touch'],post:[55,62,'close here'],velar:[115,62,'touch here']};
 let mUid=0;
-function mDraw(svg,G,P){
- const id=svg.dataset.uid||(svg.dataset.uid='m'+(++mUid));
- const cx=75,cy=88,rx=G.W/2,ry=Math.max(G.H/2,0);
- const lip=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+8}" ry="${ry+8}" fill="var(--lip)"/>`;
- let front=`<circle cx="75" cy="80" r="66" fill="var(--skin)"/><path d="M55 42 q20 -8 40 0" stroke="var(--skinD)" stroke-width="3" fill="none"/><path d="M75 50 q-6 14 -2 20 q2 2 6 0" stroke="var(--skinD)" stroke-width="2.5" fill="none"/>`;
- if(G.H<3){front+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+7}" ry="7" fill="var(--lip)"/><path d="M${cx-rx-4} ${cy} Q${cx} ${cy+2} ${cx+rx+4} ${cy}" stroke="var(--mouth)" stroke-width="2" fill="none"/>`}
- else{front+=lip+`<clipPath id="${id}c"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--mouth)"/><g clip-path="url(#${id}c)">`
-  +`<rect x="${cx-rx}" y="${cy-ry-1}" width="${2*rx}" height="${Math.min(9,ry*.55)+(P.sh==='lipteeth'?6:0)}" fill="#fff"/>`
-  +(G.o>.3?`<rect x="${cx-rx}" y="${cy+ry-Math.min(7,ry*.35)}" width="${2*rx}" height="9" fill="#fff"/>`:'')
-  +`<ellipse cx="${cx}" cy="${cy+ry*.75}" rx="${rx*.75}" ry="${ry*.55}" fill="var(--tongue)"/>`
+function drawFront(svg,G,P,fin){
+ const cx=75,cy=96,rx=G.W/2,ry=G.H/2,id=svg.dataset.uid||(svg.dataset.uid='f'+(++mUid));
+ let h=`<defs><marker id="${id}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--long)"/></marker></defs>`
+  +`<circle cx="75" cy="78" r="72" fill="var(--skin)"/><path d="M48 34 q12 -6 22 0 M80 34 q12 -6 22 0" stroke="var(--skinD)" stroke-width="3" fill="none"/>`
+  +`<path d="M75 46 q-8 18 -3 26 q3 3 8 0" stroke="var(--skinD)" stroke-width="3" fill="none"/>`;
+ if(fin)h+=`<ellipse cx="${cx}" cy="${cy}" rx="${28+8}" ry="${11+8}" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ if(G.H<3)h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+9}" ry="9" fill="var(--lip)"/><path d="M${cx-rx-5} ${cy} Q${cx} ${cy+2} ${cx+rx+5} ${cy}" stroke="var(--mouth)" stroke-width="2.5" fill="none"/>`;
+ else{h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+9}" ry="${ry+9}" fill="var(--lip)"/><clipPath id="${id}c"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--mouth)"/><g clip-path="url(#${id}c)">`
+  +`<rect x="${cx-rx}" y="${cy-ry-1}" width="${2*rx}" height="${Math.min(10,ry*.55)+(P.sh==='lipteeth'?7:0)}" fill="#fff"/>`
+  +(G.o>.3?`<rect x="${cx-rx}" y="${cy+ry-Math.min(8,ry*.35)}" width="${2*rx}" height="10" fill="#fff"/>`:'')
+  +`<ellipse cx="${cx}" cy="${cy+ry*.78}" rx="${rx*.75}" ry="${ry*.55}" fill="var(--tongue)"/>`
   +(P.sh==='teeth'?`<ellipse cx="${cx}" cy="${cy}" rx="${rx*.6}" ry="${Math.max(ry*.7,4)}" fill="var(--tongue)"/>`:'')
-  +(P.sh==='ridgeL'||P.sh==='rv'||P.sh==='r'?`<ellipse cx="${cx}" cy="${cy-ry*.45}" rx="${rx*.35}" ry="${ry*.35}" fill="var(--tongue)"/>`:'')+`</g>`;
-  if(P.sh==='lipteeth')front+=`<rect x="${cx-rx*.7}" y="${cy-3}" width="${rx*1.4}" height="6" rx="2" fill="#fff"/>`;}
- const ox=170,lipX=16-G.pro,closed=P.sh==='lips',ldy=closed?0:G.dy,loLipY=closed?80:84+G.dy;
- let side=`<g transform="translate(${ox} 0)">`
-  +`<path d="M44 46 L128 40 L140 60" stroke="var(--soft)" stroke-width="2" fill="none" stroke-dasharray="${P.n?'0':'4 4'}"/>`
+  +(['ridgeL','rv','r','ridge'].includes(P.sh)?`<ellipse cx="${cx}" cy="${cy-ry*.5}" rx="${rx*.35}" ry="${ry*.35}" fill="var(--tongue)"/>`:'')+`</g>`;
+  if(P.sh==='lipteeth')h+=`<rect x="${cx-rx*.7}" y="${cy-3}" width="${rx*1.4}" height="7" rx="2" fill="#fff"/>`;}
+ if(fin){const A=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--long)" stroke-width="3" marker-end="url(#${id}a)"/>`;
+  if(G.o>.5)h+=A(75,cy+ry+14,75,cy+ry+26);
+  if(G.sp>.3)h+=A(cx-rx-12,cy,cx-rx-24,cy)+A(cx+rx+12,cy,cx+rx+24,cy);
+  if(G.sp<-.3)h+=A(cx-rx-26,cy,cx-rx-13,cy)+A(cx+rx+26,cy,cx+rx+13,cy);}
+ svg.innerHTML=h;
+}
+function tonguePath(G){return `M${G.tx} ${G.ty} Q${(G.tx+G.bx)/2} ${Math.min(G.ty,G.by)-6} ${G.bx} ${G.by} Q136 ${G.by+12} 134 150 Q100 ${136+G.dy*.5} 66 ${118+G.dy*.8} Q46 ${108+G.dy*.8} ${G.tx} ${G.ty+6} Z`}
+function drawSide(svg,G,P,fin){
+ const id=svg.dataset.uid||(svg.dataset.uid='s'+(++mUid));const nas=P.cons&&NASAL.has(P.cons),voiced=P.cons?VOICED.has(P.cons):true;
+ const lipX=16-G.pro,closed=P.sh==='lips',ldy=closed?0:G.dy,loLipY=closed?80:85+G.dy;
+ let h=`<defs><marker id="${id}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--long)"/></marker></defs>`
+  +`<path d="M44 4 Q38 24 26 44 Q20 54 28 58 L34 60" stroke="var(--skinD)" stroke-width="3" fill="none"/>`
+  +`<path d="M${20-G.pro*.5} ${96+ldy} Q16 ${112+ldy} 28 ${124+ldy} Q56 ${138+ldy} 96 ${140+ldy*.5}" stroke="var(--skinD)" stroke-width="3" fill="none"/>`
+  +`<path d="M44 46 L128 40 L140 60" stroke="var(--soft)" stroke-width="2" fill="none" ${nas?'':'stroke-dasharray="4 4"'}/>`
   +`<path d="M138 60 L138 168" stroke="var(--ink)" stroke-width="3" fill="none"/>`
   +`<path d="M24 64 L36 64 Q40 58 46 63 Q70 52 95 50 Q115 51 125 62 Q130 70 128 80" stroke="var(--ink)" stroke-width="3" fill="none"/>`
   +`<rect x="29" y="64" width="8" height="${P.sh==='lipteeth'?16:13}" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>`
   +`<ellipse cx="${lipX}" cy="72" rx="9" ry="7" fill="var(--lip)"/>`
   +`<rect x="29" y="${84+ldy}" width="8" height="12" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>`
-  +`<ellipse cx="${lipX+(P.sh==='lipteeth'?14:0)}" cy="${loLipY+(P.sh==='lipteeth'?-2:0)}" rx="9" ry="7" fill="var(--lip)"/>`
-  +`<path d="M${G.tx} ${G.ty} Q${(G.tx+G.bx)/2} ${Math.min(G.ty,G.by)-6} ${G.bx} ${G.by} Q136 ${G.by+12} 134 150 Q100 ${136+G.dy*.5} 66 ${118+G.dy*.8} Q46 ${108+G.dy*.8} ${G.tx} ${G.ty+6} Z" fill="var(--tongue)" stroke="var(--tongueD)" stroke-width="2"/>`
+  +`<ellipse cx="${lipX+(P.sh==='lipteeth'?14:0)}" cy="${loLipY+(P.sh==='lipteeth'?-2:0)}" rx="9" ry="7" fill="var(--lip)"/>`;
+ if(fin&&!P.cons){const N=mGeom(NEUTRAL);h+=`<path d="${tonguePath(N)}" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 3"/>`}
+ h+=`<path d="${tonguePath(G)}" fill="var(--tongue)" stroke="var(--tongueD)" stroke-width="2"/>`
   +`<path d="M30 ${98+ldy} Q50 ${140+ldy*.6} 122 162" stroke="var(--ink)" stroke-width="3" fill="none"/>`
-  +`<text x="${Math.max(58,(G.bx+60)/2)}" y="${Math.min(G.by+26,132)}" font-size="12" fill="var(--tongueD)">tongue</text>`
-  +`<text x="70" y="36" font-size="12" fill="var(--soft)">${P.n?'air → nose':'nose'}</text>`
-  +(P.v?`<path d="M144 118 l6 -4 l-6 -4 l6 -4 l-6 -4 l6 -4" stroke="var(--diph)" stroke-width="2.5" fill="none"/><text x="146" y="136" font-size="11" fill="var(--diph)">voice</text>`:'')
-  +`</g>`;
- svg.innerHTML=front+side;
+  +`<text x="${Math.max(62,(G.bx+60)/2)}" y="${Math.min(G.by+26,132)}" font-size="12" fill="var(--tongueD)">tongue</text>`
+  +`<text x="78" y="36" font-size="12" fill="var(--soft)">${nas?'air → nose':'nose'}</text>`
+  +(fin&&CONTACT[P.sh]?'':`<text x="96" y="64" font-size="10" fill="var(--soft)">roof</text>`)
+  +(voiced?`<path d="M144 120 l7 -4 l-7 -4 l7 -4 l-7 -4 l7 -4" stroke="var(--diph)" stroke-width="2.5" fill="none"/><text x="143" y="138" font-size="11" fill="var(--diph)">voice</text>`:`<text x="143" y="114" font-size="11" fill="var(--soft)">no</text><text x="143" y="126" font-size="11" fill="var(--soft)">voice</text>`);
+ if(fin){const c=CONTACT[P.sh];
+  if(c){const [x,y,t]=c;const yy=P.sh==='lips'?80:y;h+=`<circle cx="${x}" cy="${yy}" r="6" fill="none" stroke="var(--short)" stroke-width="3"/><circle cx="${x}" cy="${yy}" r="2.5" fill="var(--short)"/><text x="${x+9}" y="${yy-10}" font-size="11" font-weight="700" fill="var(--short)">${t}</text>`}
+  if(!P.cons){const N=mGeom(NEUTRAL);if(Math.hypot(G.bx-N.bx,G.by-N.by)>8)h+=`<path d="M${N.bx} ${N.by+8} L${G.bx+(N.bx-G.bx)*.15} ${G.by+8+(N.by-G.by)*.15}" stroke="var(--long)" stroke-width="3" marker-end="url(#${id}a)"/>`}}
+ svg.innerHTML=h;
 }
-function mouthSVG(id,label){return `<svg class="mouth" viewBox="0 0 345 172" role="img" aria-label="${esc(label||'Mouth position')}" data-snd="${esc(id)}"></svg>`}
-const mLerp=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*t;return o};
-const NEUTRAL={o:.3,sp:0,h:.5,f:.5,sh:'vowel'};
-function mStatic(svg){const T=mTargets(svg.dataset.snd);const P=T[0];mDraw(svg,mGeom(P),P)}
-function mAnimate(svg){
- const T=mTargets(svg.dataset.snd);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const legs=[[NEUTRAL,T[0],420]];if(T[1])legs.push([T[0],T[1],650]);
- if(reduce){const P=T[T.length-1];mDraw(svg,mGeom(P),P);return}
- let li=0,t0=null;const go=ts=>{if(!svg.isConnected)return;if(t0==null)t0=ts;const [A,B,dur]=legs[li];let t=Math.min(1,(ts-t0)/dur);const e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
-  const P=e<.5?A:B;mDraw(svg,mLerp(mGeom(A),mGeom(B),e),P);
-  if(t<1)requestAnimationFrame(go);else if(++li<legs.length){t0=null;setTimeout(()=>requestAnimationFrame(go),250)}};
- requestAnimationFrame(go);
+function mDraw(box,G,P,fin){drawFront(box.querySelector('.mf'),G,P,fin);drawSide(box.querySelector('.ms'),G,P,fin)}
+const lvl=(v,a)=>a.find(x=>v<x[0])?.[1]??a[a.length-1][1];
+const wJaw=o=>lvl(o,[[.08,'closed'],[.22,'almost closed'],[.42,'a little open'],[.65,'half open'],[2,'wide open']]);
+const wLips=s=>lvl(s,[[-.6,'tight and round'],[-.2,'a little round'],[.25,'relaxed'],[.5,'a little spread'],[2,'spread, like a smile']]);
+const wH=h=>lvl(h,[[.3,'low'],[.5,'mid-low'],[.7,'middle'],[.85,'high'],[2,'very high']]);
+const wF=f=>lvl(f,[[.35,'at the back'],[.65,'in the centre'],[2,'at the front']]);
+function meter(label,pct,word,pct2){return `<div class="mm"><span class="ml">${label}</span><span class="mt">${pct2!=null?`<b class="m0" style="left:${pct2}%"></b>`:''}<b style="left:${pct}%"></b></span><span class="mv">${esc(word)}</span></div>`}
+function recipe(id){
+ const T=mTargets(id),a=T[0],z=T[T.length-1],gl=T.length>1;
+ if(a.cons){const c=a.cons;const air=NASAL.has(c)?'through the nose':STOP.has(c)?'stopped, then released with a pop':AFF.has(c)?'stopped, then a "sh" rush':HISS.has(c)?'a long steady stream':'flows smoothly';
+  return `<div class="mrec">${meter('Jaw',a.o*100,wJaw(a.o))}<div class="mm"><span class="ml">Lips</span><span class="mv w">${esc(LIPS[a.sh]||wLips(a.sp))}</span></div>
+   <div class="mm"><span class="ml">Tongue</span><span class="mv w">${esc(TONGUE[a.sh]||'relaxed')}</span></div>
+   <div class="mm"><span class="ml">Voice</span><span class="mv w">${VOICED.has(c)?'on — your throat buzzes':'off — only air'}</span></div><div class="mm"><span class="ml">Air</span><span class="mv w">${air}</span></div></div>`}
+ const g=(f,k)=>gl?`${f(a[k])} → ${f(z[k])}`:f(a[k]);
+ return `<div class="mrec">${meter('Jaw',z.o*100,g(wJaw,'o'),gl?a.o*100:null)}${meter('Lips',(z.sp+1)*50,g(wLips,'sp'),gl?(a.sp+1)*50:null)}
+  ${meter('Tongue',z.h*100,(gl?`${wH(a.h)}, ${wF(a.f)} → `:'')+`${wH(z.h)}, ${wF(z.f)}`+(z.sh==='rv'?' + curl the tip up for r':''),gl?a.h*100:null)}
+  <p class="mscale">Bars: Jaw closed → open · Lips round → spread · Tongue low → high${gl?' · hollow dot = start, full dot = end':''}</p></div>`;
 }
+function stepText(P){if(P.cons)return `Lips ${LIPS[P.sh]||wLips(P.sp)}; tongue ${TONGUE[P.sh]||'relaxed'}.`;return `Jaw ${wJaw(P.o)}, lips ${wLips(P.sp)}, tongue ${wH(P.h)} and ${wF(P.f)}${P.sh==='rv'?', tip curled up for r':''}.`}
 function mouthBox(id,word,title){
- return `<div class="mouthbox">${mouthSVG(id,'Mouth for /'+sym(id)+'/')}<div><h3>${esc(title||'How to make /'+sym(id)+'/')}</h3><p class="tip">${esc(MTIP[id]||'')}</p>
-  <button data-mouth="${esc(id)}" data-mw="${esc(word||'')}">Show the movement</button><p class="say" style="font-size:14px">Left: from the front. Right: from the side, looking inside the mouth. Simplified drawing.</p></div></div>`;
+ return `<div class="mouthbox" data-snd="${esc(id)}"><div class="mhead"><h3>${esc(title||'How to make /'+sym(id)+'/')}</h3><button class="main" data-mouth="${esc(id)}" data-mw="${esc(word||'')}">▶ Show the movement</button></div>
+  <div class="mviews"><figure><svg class="mf" viewBox="0 0 150 150" role="img" aria-label="Mouth from the front"></svg><figcaption>Front</figcaption></figure>
+  <figure><svg class="ms" viewBox="0 0 172 170" role="img" aria-label="Inside the mouth, side view"></svg><figcaption>Inside, from the side</figcaption></figure></div>
+  <p class="mstep" aria-live="polite">${esc(MTIP[id]||'')}</p>${recipe(id)}</div>`;
 }
-function mouthsInit(){document.querySelectorAll('svg.mouth').forEach(s=>{if(!s.innerHTML)mStatic(s)});const a=document.querySelector('#view svg.mouth');if(a)mAnimate(a)}
+const mLerp=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*t;return o};
+function mStatic(box){const T=mTargets(box.dataset.snd),P=T[T.length-1];mDraw(box,mGeom(P),P,true)}
+function mAnimate(box){
+ if(!box)return;const id=box.dataset.snd,T=mTargets(id),step=box.querySelector('.mstep');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){mStatic(box);step.textContent=stepText(T[T.length-1]);return}
+ box.dataset.run=(+box.dataset.run||0)+1;const run=box.dataset.run;
+ const legs=[[NEUTRAL,T[0],1000,'Now: '+stepText(T[0])]];if(T[1])legs.push([T[0],T[1],1000,'Then glide: '+stepText(T[1])]);
+ mDraw(box,mGeom(NEUTRAL),NEUTRAL,false);step.textContent='Start relaxed, mouth slightly open.';
+ let li=0,t0=null;
+ const go=ts=>{if(!box.isConnected||box.dataset.run!==run)return;if(t0==null)t0=ts;const [A,B,dur,txt]=legs[li];const t=Math.min(1,(ts-t0)/dur);const e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+  step.textContent=txt;const P=e<.5?A:B;mDraw(box,mLerp(mGeom(A),mGeom(B),e),P,false);
+  if(t<1)requestAnimationFrame(go);else if(++li<legs.length){t0=null;setTimeout(()=>requestAnimationFrame(go),700)}else setTimeout(()=>{if(box.dataset.run===run){mDraw(box,mGeom(B),B,true);step.textContent=(T[1]?'Two movements in one sound. ':'')+(MTIP[id]||'')}},500)};
+ setTimeout(()=>requestAnimationFrame(go),700);
+}
+function mouthsInit(){document.querySelectorAll('.mouthbox').forEach(b=>{if(!b.querySelector('.mf').innerHTML)mStatic(b)});const a=document.querySelector('#view .mouthbox');if(a)mAnimate(a)}
 
 /* ---------- lesson lists ---------- */
 function lessonsOf(n){
@@ -700,8 +756,8 @@ document.addEventListener('click',e=>{
    if(out){out.className='heard '+(ok?'good':'bad');out.textContent=err?'Microphone not allowed — check your browser settings.':text?`Heard: “${text}” — ${ok?'clear!':'not quite, listen and try again.'}`:'I didn\'t catch anything — try again.'}
   },!!d.read);refreshMic();return}
  if(d.say!=null){speak(d.say,false);}
- if(d.mouth){const sv=b.closest('.mouthbox').querySelector('svg');mAnimate(sv);if(d.mw)speak(d.mw);return}
- if(d.snd){st.msnd=d.snd;const kw=b.dataset.say;$('mview').innerHTML=mouthBox(d.snd,kw,'/'+sym(d.snd)+'/ as in “'+kw+'”');const sv=$('mview').querySelector('svg');mStatic(sv);mAnimate(sv);$('mview').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(d.mouth){mAnimate(b.closest('.mouthbox'));if(d.mw)setTimeout(()=>speak(d.mw),1900);return}
+ if(d.snd){st.msnd=d.snd;const kw=b.dataset.say;$('mview').innerHTML=mouthBox(d.snd,kw,'/'+sym(d.snd)+'/ as in “'+kw+'”');const bx=$('mview').querySelector('.mouthbox');mStatic(bx);mAnimate(bx);$('mview').scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(d.slow!=null){speak(d.slow,true);return}
  if(d.lv&&b.id!=='pl-go'){st.level=+d.lv;st.view='lesson';quiz=null;st.focus=null;render();return}
  if(d.ls){st.lesson=d.ls;quiz=null;st.focus=null;render();return}
