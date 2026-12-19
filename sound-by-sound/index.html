@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sound by sound">
+<title>Sound by sound</title>
+<meta name="description" content="Learn English pronunciation sound by sound: colour-coded word families, American and British accents, minimal pairs, word stress and smooth speech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14120e);--ink:light-dark(#16140f,#f5f1e8);--soft:light-dark(#6b665c,#b3ac9e);--line:light-dark(#e6e1d6,#3a352c);--card:light-dark(#fbf9f4,#1f1c16);--sun:light-dark(#ffd23f,#e8b91f);--sunInk:#16140f;
+--short:light-dark(#d62828,#ff6b5e);--long:light-dark(#1d5fd1,#73a6ff);--diph:light-dark(#7a35b0,#c592f0);--rvow:light-dark(#d96a00,#ffa64d);--cons:var(--ink);--silent:light-dark(#b9b3a6,#6d675b);--ok:light-dark(#11805a,#4fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible{outline:3px solid var(--long);outline-offset:2px}
+.band{padding-block:clamp(18px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.short{color:var(--short)}.long{color:var(--long)}.diph{color:var(--diph)}.rvow{color:var(--rvow)}.cons{color:var(--cons)}.silent{color:var(--silent)}
+h1,h2,h3{line-height:1.08;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--sunInk)}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+header h1 i{font-style:normal;color:#c01818}header h1 b{color:#1645a8}
+.acc{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;border:2px solid var(--sunInk)}
+.acc button{border:0;background:transparent;color:var(--sunInk);font-weight:700;padding:8px 16px}
+.acc button[aria-pressed=true]{background:var(--sunInk);color:#fff}
+#voice{font-size:14px;width:100%;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:8px 0 0;padding:0;list-style:none}
+.legend li{background:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
+.legend .cons{color:#16140f}.legend .silent{color:#8a8476}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>S<i>ou</i>nd by s<b>ou</b>nd</h1>
+  <div class="acc" role="group" aria-label="Accent">
+   <button id="acc-us" aria-pressed="true">American</button>
+   <button id="acc-uk" aria-pressed="false">British</button>
+  </div>
+  <ul class="legend">
+   <li class="short">short vowel</li><li class="long">long vowel</li><li class="diph">gliding vowel</li><li class="rvow">vowel + r</li><li class="cons">consonant</li><li class="silent">silent</li>
+  </ul>
+  <p id="voice">Checking the voices on your device…</p>
+ </div>
+</header>
+
+<style>
+#levels .wrap{display:grid;gap:14px}
+.lvrow{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;padding-bottom:4px}
+.lv{text-align:left;display:grid;gap:4px;padding:12px;border-radius:16px;align-content:start}
+.lv[aria-pressed=true]{border-color:var(--ink);background:var(--bg);box-shadow:0 0 0 2px var(--ink) inset}
+.lv strong{font-size:15px;color:var(--soft)}
+.lv span{font-weight:700;line-height:1.2}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.tag{font-size:13px;font-weight:700;background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 8px;justify-self:start}
+.place{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.place button{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.place p{margin:0;color:var(--soft)}
+</style>
+<section id="levels" class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="place"><button id="go-place">Find my level</button><p id="place-note">Read five sentences and take a short listening check to see where to start.</p></div>
+  <div class="scroll"><div class="lvrow" id="lvrow"></div></div>
+ </div>
+</section>
+
+<style>
+#chips{display:flex;gap:8px;padding:4px 0 6px}
+#chips button{flex:none;font-weight:700;font-size:16px}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#chips small{font-weight:400;color:var(--ok);margin-left:4px}
+.focus{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);margin:12px 0 18px}
+.pic{font-size:clamp(72px,14vw,128px);line-height:1}
+.big{font-size:clamp(52px,10vw,96px);font-weight:700;letter-spacing:.02em;line-height:1}
+.ipa{font-size:20px;display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}
+.ipa span{color:var(--soft)}.ipa .on{color:var(--ink);font-weight:700}
+.mean{margin:0 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button.live{background:var(--short);color:#fff;border-color:var(--short)}
+.acts .main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.heard{margin:8px 0 0;font-weight:700;min-height:1.5em}
+.good{color:var(--ok)}.bad{color:var(--short)}
+@media(max-width:560px){.focus{grid-template-columns:1fr;text-align:center}.acts,.ipa{justify-content:center}}
+.rime{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:4px 0 10px}
+.slot{display:inline-flex;align-items:center;gap:6px;font-size:40px;font-weight:700}
+.slot u{display:inline-block;width:1.3em;border-bottom:4px solid var(--soft);text-decoration:none;height:.9em}
+.sym{font-size:22px;border:2px solid var(--line);border-radius:10px;padding:2px 10px}
+.tip{margin:6px 0;max-width:70ch}
+.note{background:var(--card);border-left:5px solid var(--sun);border-radius:8px;padding:10px 14px;margin:8px 0;max-width:72ch}
+.note p{margin:2px 0;color:var(--soft)}.note p.on{color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:16px}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.card .e{font-size:40px;line-height:1.1}
+.card .w{font-size:28px;font-weight:700;line-height:1.15}
+.card .p{font-size:15px;color:var(--soft)}
+.sub{font-size:22px;margin:22px 0 4px}
+.quiz{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.opts button{font-size:24px;font-weight:700;padding:12px}
+.opts button.right{border-color:var(--ok);color:var(--ok)}.opts button.wrong{border-color:var(--short);color:var(--short)}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<main class="band">
+ <div class="wrap">
+  <div class="scroll"><div id="chips"></div></div>
+  <div id="view"></div>
+ </div>
+</main>
+
+<style>
+.flow{font-size:clamp(24px,4vw,34px);line-height:1.6;margin:0}
+.para{font-size:clamp(20px,3vw,26px);line-height:1.7;max-width:46ch;margin:12px 0}
+.sent{all:unset;display:inline;cursor:pointer;border-radius:6px;padding:0 2px}.sent:focus-visible{outline:3px solid var(--long)}
+.sent.now{background:var(--sun);color:#16140f}.sent.turn{background:var(--ok);color:#fff}
+.miss{color:var(--short);text-decoration:underline wavy}
+.ytbox{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin:12px 0}
+.ytbox iframe,.ytbox #yt{position:absolute;inset:0;width:100%;height:100%}
+.flow .str{font-weight:700;color:var(--short)}
+.flow .weak{font-size:.72em;color:var(--soft)}
+.flow .lk{color:var(--long);font-weight:700;margin:0 -2px}
+.flow .gone{color:var(--silent);text-decoration:line-through}
+.flow .pitch{color:var(--diph);font-weight:700;margin-left:6px}
+.fitem{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;background:var(--card)}
+.say{margin:4px 0;color:var(--soft)}.say b{color:var(--ink)}
+.syls{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0}
+.syl{border-radius:10px;padding:4px 10px;font-size:22px;background:var(--line);min-height:44px;border:0}
+.syl.s{font-size:32px;font-weight:700;background:var(--short);color:#fff}
+.syl.s::before{content:"●";font-size:12px;vertical-align:super;margin-right:4px}
+</style>
+
+<style>
+#chart h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+#chart .lead{color:var(--soft);margin:0 0 14px;max-width:70ch}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.snd{text-align:left;display:grid;gap:2px;padding:12px;border-radius:14px;align-content:start}
+.snd .k{font-size:30px;font-weight:700;line-height:1.1}
+.snd .kw{font-weight:700}
+.snd .t{font-size:15px;color:var(--soft);line-height:1.35}
+.shead{font-size:20px;margin:18px 0 8px}
+</style>
+<section id="chart" class="band" style="background:var(--card)">
+ <div class="wrap">
+  <h2>All the sounds of English</h2>
+  <p class="lead">Tap a sound to hear its key word. Symbols change with the accent switch at the top.</p>
+  <div id="sounds"></div>
+ </div>
+</section>
+
+<style>
+footer{font-size:15px;color:var(--soft)}
+footer a{color:inherit}
+footer p{margin:4px 0;max-width:90ch}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p>Pronunciations: American from the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> (BSD), British from <a href="https://github.com/JoseLlarena/Britfone">Britfone</a> (MIT). /r/ is written as r for simplicity.</p>
+  <p>Audio uses the English voices installed on your device. For better voices, add "English (US)" and "English (UK)" voices in your phone or computer's speech settings. Your recordings stay on your device and are never uploaded. Speech checking uses your browser's speech recognition (Chrome, Edge and Safari).</p>
+  <p>Go deeper: <a href="https://www.seeingspeech.ac.uk/">Seeing Speech</a> (MRI and ultrasound of the mouth), <a href="https://www.bbc.co.uk/learningenglish/english/features/pronunciation">BBC The Sounds of English</a>, <a href="https://americanenglish.state.gov/resources/color-vowel-chart">The Color Vowel Chart</a>, <a href="https://opentextbooks.rug.nl/americanenglishphonetics/">A Course of American English Pronunciation</a>.</p>
+ </div>
+</footer>
+
+<script id="data" type="application/json">{"levels": [{"n": 1, "name": "First sounds", "desc": "Short vowels in word families: cat, hat, bat."}, {"n": 2, "name": "Long and gliding vowels", "desc": "Magic e, ee/ea, ay, oi, ow."}, {"n": 3, "name": "Tricky contrasts", "desc": "Vowel + r, th, l/r, v/w, ng — and minimal pairs."}, {"n": 4, "name": "Word stress", "desc": "Which syllable is strong: PHOtograph, phoTOgrapher."}, {"n": 5, "name": "Smooth flow", "desc": "Rhythm, weak words, linking and intonation."}], "lessons": [{"id": "a-t", "group": "Short vowels", "sound": "ae", "parts": [["a", "short"], ["t", "cons"]], "words": [["c", "🐱", "a small pet that says \"meow\""], ["h", "🎩", "you wear it on your head"], ["b", "🦇", "an animal that flies at night"], ["r", "🐀", "an animal like a big mouse"], ["m", "🧺", "a small rug on the floor"], ["s", "🪑", "past of \"sit\": I sat down"], ["f", "🍔", "having a big, round body"], ["fl", "📏", "level and smooth, like a table"]], "level": 1}, {"id": "a-ck", "group": "Short vowels", "sound": "ae", "parts": [["a", "short"], ["ck", "cons"]], "words": [["b", "🔙", "the opposite of front"], ["p", "🎒", "to put things in a bag"], ["bl", "⬛", "the darkest colour"], ["sn", "🍪", "a little food between meals"], ["tr", "🛤️", "a path, or rails for a train"], ["st", "📚", "a pile of things on top of each other"], ["cr", "🥚", "a thin break in something"], ["s", "💰", "a big bag; also: to fire from a job"]], "level": 1}, {"id": "e-d", "group": "Short vowels", "sound": "e", "parts": [["e", "short"], ["d", "cons"]], "words": [["b", "🛏️", "you sleep in it"], ["r", "🔴", "the colour of a tomato"], ["f", "🍼", "past of \"feed\": gave food to"], ["sh", "🛖", "a small hut in the garden"], ["sl", "🛷", "you ride it on snow"], ["w", "💒", "to marry"], ["l", "💡", "past of \"lead\": showed the way"], ["bl", "🩸", "past of \"bleed\""]], "level": 1}, {"id": "e-n", "group": "Short vowels", "sound": "e", "parts": [["e", "short"], ["n", "cons"]], "words": [["h", "🐔", "a female chicken"], ["p", "🖊️", "you write with it"], ["t", "🔟", "the number 10"], ["m", "👨‍👨‍👦", "more than one man"], ["d", "🦊", "an animal's home; a cosy room"], ["th", "⏭️", "next; after that"], ["wh", "⏰", "at what time?"]], "level": 1}, {"id": "i-g", "group": "Short vowels", "sound": "i", "parts": [["i", "short"], ["g", "cons"]], "words": [["p", "🐷", "a pink farm animal"], ["b", "🐘", "very large"], ["d", "⛏️", "to make a hole in the ground"], ["w", "💇", "false hair"], ["f", "🍈", "a soft, sweet fruit"], ["tw", "🌿", "a very small branch"], ["j", "💃", "a quick, happy dance"]], "level": 1}, {"id": "i-sh", "group": "Short vowels", "sound": "i", "parts": [["i", "short"], ["sh", "cons"]], "words": [["f", "🐟", "it swims in water"], ["d", "🍽️", "a plate or bowl for food"], ["w", "🌠", "to hope for something"], ["sw", "💨", "the sound of quick movement"]], "level": 1}, {"id": "i-p", "group": "Short vowels", "sound": "i", "parts": [["i", "short"], ["p", "cons"]], "words": [["sh", "🚢", "a big boat"], ["ch", "🍟", "a fried potato; a computer part"], ["l", "👄", "the soft edge of your mouth"], ["h", "🦵", "the side of your body below the waist"], ["s", "🥤", "to drink a little at a time"], ["z", "🤐", "to close with a zipper"], ["dr", "💧", "a drop of water falling"], ["tr", "✈️", "a journey"]], "level": 1}, {"id": "o-t", "group": "Short vowels", "sound": "lot", "parts": [["o", "short"], ["t", "cons"]], "words": [["h", "🔥", "very warm"], ["p", "🍲", "a deep pan for cooking"], ["d", "⚫", "a small round mark"], ["sp", "📍", "a place; a small mark"], ["sh", "📸", "a photo; or the sound of a gun"], ["l", "🔢", "a lot = many"], ["c", "👶", "a small bed for a baby"]], "note": {"us": "American: open jaw, relaxed lips, like the \"a\" in \"father\" — /ɑ/.", "uk": "British: short, with slightly rounded lips — /ɒ/."}, "level": 1}, {"id": "o-g", "group": "Short vowels", "sound": "lot", "parts": [["o", "short"], ["g", "cons"]], "words": [["d", "🐶", "a pet that barks"], ["fr", "🐸", "a green animal that jumps"], ["l", "🪵", "a thick piece of a tree"], ["f", "🌫️", "a cloud near the ground"], ["j", "🏃", "to run slowly"]], "note": {"us": "Many Americans say \"dog\" with a longer, rounder vowel /ɔ/ — but \"frog\" and \"log\" often with /ɑ/.", "uk": "British: the same short rounded /ɒ/ as in \"hot\"."}, "level": 1}, {"id": "u-n", "group": "Short vowels", "sound": "uh", "parts": [["u", "short"], ["n", "cons"]], "words": [["s", "☀️", "the star that lights the day"], ["r", "🏃", "to move fast on your feet"], ["f", "🎉", "enjoyment"], ["b", "🍞", "a small round bread"], ["sp", "🌀", "past of \"spin\""], ["st", "😵", "shocked; too surprised to move"]], "level": 1}, {"id": "u-g", "group": "Short vowels", "sound": "uh", "parts": [["u", "short"], ["g", "cons"]], "words": [["b", "🐛", "a small insect"], ["h", "🤗", "to hold someone in your arms"], ["m", "☕", "a big cup"], ["r", "🟫", "a small carpet"], ["j", "🫗", "a container for pouring"], ["pl", "🔌", "it connects a machine to power"], ["dr", "💊", "a medicine"]], "level": 1}, {"id": "a_e", "group": "Long vowels", "sound": "ei", "parts": [["a", "long"], ["k", "cons"], ["e", "silent"]], "words": [["c", "🎂", "a sweet food for birthdays"], ["l", "🏞️", "a big area of water with land around it"], ["sn", "🐍", "a long animal with no legs"], ["b", "🧁", "to cook in an oven"], ["sh", "🥤", "to move quickly from side to side"], ["w", "⏰", "to stop sleeping"], ["m", "🛠️", "to create or build"], ["r", "🍂", "a garden tool for leaves"]], "tip": "Magic e: the silent e at the end makes the vowel say its name — \"a\" says /eɪ/.", "level": 2}, {"id": "i_e", "group": "Long vowels", "sound": "ai", "parts": [["i", "long"], ["n", "cons"], ["e", "silent"]], "words": [["n", "9️⃣", "the number 9"], ["p", "🌲", "a tree with needles"], ["w", "🍷", "a drink made from grapes"], ["l", "➖", "a long thin mark"], ["m", "⛏️", "belonging to me; a place to dig for coal"], ["f", "👌", "good; okay"], ["sp", "🦴", "the bones down your back"]], "tip": "Magic e again: \"i\" says its name, /aɪ/.", "level": 2}, {"id": "o_e", "group": "Long vowels", "sound": "ou", "parts": [["o", "long"], ["n", "cons"], ["e", "silent"]], "words": [["b", "🦴", "the hard part inside your body"], ["c", "🍦", "a shape for ice cream"], ["st", "🪨", "a small piece of rock"], ["ph", "📱", "you call people with it"], ["z", "🗺️", "an area"], ["t", "🎶", "the sound or feeling of a voice"], ["dr", "🛸", "a small flying machine"]], "note": {"us": "American: the lips start round and get rounder — /oʊ/.", "uk": "British: starts in the middle of the mouth, lips relaxed, then rounds — /əʊ/."}, "level": 2}, {"id": "u_e", "group": "Long vowels", "sound": "uu", "parts": [["u", "long"], ["n", "cons"], ["e", "silent"]], "words": [["t", "🎵", "a melody"], ["d", "🏜️", "a hill of sand"], ["J", "📅", "the 6th month"], ["pr", "🫐", "a dried plum"]], "note": {"us": "American: after t and d you just say /uː/ — \"toon\", \"doon\".", "uk": "British (traditional): a small \"y\" sound comes first — /tjuːn/ \"tyoon\", /djuːn/."}, "level": 2}, {"id": "ee-p", "group": "Long vowels", "sound": "ii", "parts": [["ee", "long"], ["p", "cons"]], "words": [["sh", "🐑", "a farm animal with wool"], ["j", "🚙", "a strong car for rough roads"], ["d", "🌊", "going far down"], ["sl", "😴", "to rest with eyes closed"], ["k", "🔐", "to have and not give away"], ["b", "📢", "a short high sound"], ["sw", "🧹", "to clean the floor with a brush"], ["st", "⛰️", "going up sharply"]], "tip": "Smile a little and keep the tongue high and tense. Hold it longer than the short \"i\" in \"ship\".", "level": 2}, {"id": "ea-t", "group": "Long vowels", "sound": "ii", "parts": [["ea", "long"], ["t", "cons"]], "words": [["s", "💺", "a place to sit"], ["h", "🌡️", "warmth"], ["m", "🥩", "food from animals"], ["b", "🥁", "to hit again and again; to win"], ["n", "✨", "tidy and clean"], ["wh", "🌾", "a plant used to make bread"], ["tr", "🍬", "something nice, like a sweet"]], "tip": "\"ee\" and \"ea\" usually make the same sound: /iː/.", "level": 2}, {"id": "ar", "group": "Vowel + r", "sound": "ar", "parts": [["ar", "rvow"]], "words": [["c", "🚗", "a vehicle you drive"], ["st", "⭐", "a light in the night sky"], ["j", "🫙", "a glass container"], ["f", "🔭", "a long way away"], ["b", "🍫", "a long block; a place for drinks"], ["sc", "🩹", "a mark left by an old cut"]], "note": {"us": "American: say the \"r\" — curl the tongue back a little: /kɑr/.", "uk": "British: no \"r\" at the end — just a long open /ɑː/: \"kaa\"."}, "level": 3}, {"id": "or-n", "group": "Vowel + r", "sound": "or", "parts": [["or", "rvow"], ["n", "cons"]], "words": [["c", "🌽", "a yellow vegetable"], ["h", "📯", "a hard point on an animal's head; a car's beeper"], ["b", "👶", "came into the world"], ["th", "🌹", "a sharp point on a rose"], ["t", "🧻", "ripped"], ["w", "👕", "past of \"wear\""], ["sc", "😒", "strong dislike"]], "note": {"us": "American: round lips, then the \"r\": /kɔrn/.", "uk": "British: a long rounded /ɔː/ with no \"r\": \"kawn\"."}, "level": 3}, {"id": "ir-t", "group": "Vowel + r", "sound": "er", "parts": [["ir", "rvow"], ["t", "cons"]], "words": [["sh", "👕", "clothing with buttons and a collar"], ["sk", "👗", "clothing that hangs from the waist"], ["d", "🟫", "earth; soil"], ["fl", "😉", "to show playful romantic interest"], ["squ", "💦", "to push out liquid in a thin stream"]], "note": {"us": "American: the whole vowel is an \"r\" sound — tongue pulled back: /ɝ/.", "uk": "British: long, relaxed middle vowel, no \"r\": /ɜː/."}, "tip": "\"ir\", \"er\" and \"ur\" all make this same sound: bird, her, turn.", "level": 3}, {"id": "ur-n", "group": "Vowel + r", "sound": "er", "parts": [["ur", "rvow"], ["n", "cons"]], "words": [["b", "🔥", "to be on fire"], ["t", "↩️", "to change direction"], ["ch", "🧈", "to stir hard (to make butter)"], ["sp", "🙅", "to refuse or push away"]], "note": {"us": "American: tongue pulled back for the \"r\" sound /ɝ/.", "uk": "British: long middle vowel /ɜː/, no \"r\"."}, "level": 3}, {"id": "a-ss", "group": "Vowel + r", "sound": "bath", "parts": [["a", "short"], ["ss", "cons"]], "words": [["gl", "🥛", "you drink from it"], ["gr", "🌱", "green plants on a lawn"], ["cl", "🏫", "a group of students"], ["p", "🏈", "to go by; to give the ball"], ["br", "🎺", "a yellow metal"]], "title_override": "a + ss (bath words)", "note": {"us": "American: the same short /æ/ as in \"cat\".", "uk": "British (south of England): a long /ɑː/ as in \"car\" — \"glahss\". These are called \"bath words\"."}, "level": 3}, {"id": "oi-l", "group": "Gliding vowels", "sound": "oi", "parts": [["oi", "diph"], ["l", "cons"]], "words": [["", "🛢️", "a thick liquid for cooking or engines"], ["b", "♨️", "to heat water until it bubbles"], ["s", "🪴", "earth that plants grow in"], ["f", "🍫", "very thin metal sheet"], ["sp", "🤢", "to make bad; to go bad"], ["c", "🌀", "a spiral; a ring of wire"]], "tip": "Start with rounded lips \"aw\", then glide to \"ee\": /ɔɪ/. At the end of a word it's spelled \"oy\": boy, toy.", "level": 2}, {"id": "ow-n", "group": "Gliding vowels", "sound": "au", "parts": [["ow", "diph"], ["n", "cons"]], "words": [["d", "⬇️", "the opposite of up"], ["t", "🏘️", "a small city"], ["cl", "🤡", "a funny circus performer"], ["cr", "👑", "a king's hat"], ["br", "🟤", "the colour of chocolate"], ["fr", "☹️", "an unhappy face"], ["g", "👗", "a long formal dress"]], "tip": "Start with an open \"a\", then close and round the lips: /aʊ/. Also spelled \"ou\": house, mouse.", "level": 2}, {"id": "ay", "group": "Gliding vowels", "sound": "ei", "parts": [["ay", "long"]], "words": [["d", "🌞", "24 hours"], ["pl", "🎮", "to have fun; to do a game"], ["s", "🗣️", "to speak words"], ["w", "🛣️", "a road; how to do something"], ["tr", "🍱", "a flat thing to carry food"], ["cl", "🏺", "soft earth for making pots"], ["gr", "🩶", "between black and white"], ["spr", "🧴", "tiny drops of liquid"]], "tip": "\"ay\" at the end of a word says /eɪ/ — the same sound as cake.", "level": 2}, {"id": "th-in", "group": "Consonants", "sound": "th", "parts": [["i", "short"], ["n", "cons"]], "onset_lesson": true, "words": [["th", "📏", "not thick; narrow"], ["t", "🥫", "a metal can"], ["s", "😈", "a bad act"], ["p", "📌", "a sharp little nail"], ["w", "🏆", "to be first"], ["sk", "🖐️", "the outside of your body"]], "tip": "For \"th\" put the tip of your tongue between your teeth and blow — no voice: /θ/. Compare it with \"tin\" and \"sin\".", "level": 3}, {"id": "sh-ch", "group": "Consonants", "sound": "sh", "parts": [["o", "short"], ["p", "cons"]], "onset_lesson": true, "words": [["sh", "🏪", "a store"], ["ch", "🔪", "to cut into pieces"], ["t", "🔝", "the highest part"], ["h", "🐰", "to jump on one foot"], ["st", "🛑", "to end; not go on"], ["dr", "💧", "to let something fall"]], "tip": "\"sh\" /ʃ/ is a soft, long rush of air with round lips. \"ch\" /tʃ/ starts with a \"t\" — short and sharp.", "level": 3}, {"id": "ing", "group": "Consonants", "sound": "ng", "parts": [["i", "short"], ["ng", "cons"]], "words": [["s", "🎤", "to make music with your voice"], ["r", "💍", "a circle you wear on a finger"], ["k", "🤴", "a man who rules a country"], ["w", "🪽", "what a bird flies with"], ["th", "📦", "an object"], ["spr", "🌷", "the season after winter"], ["sw", "🛝", "a seat that moves back and forth"]], "tip": "\"ng\" is one sound /ŋ/: the back of the tongue touches the soft roof of the mouth. Don't add a hard \"g\" at the end.", "level": 3}, {"id": "l-r", "group": "Consonants", "sound": "l", "parts": [["o", "short"], ["ck", "cons"]], "onset_lesson": true, "words": [["l", "🔒", "it keeps a door closed"], ["r", "🪨", "a stone"], ["cl", "🕰️", "it shows the time"], ["bl", "🧱", "a solid square piece"], ["fl", "🐑", "a group of sheep or birds"], ["kn", "🚪", "to hit a door to ask to come in"]], "tip": "\"l\": tongue tip touches the ridge behind your top teeth. \"r\": tongue tip touches nothing, pulled back a little, lips slightly round.", "level": 3}], "pairs": [{"id": "ship-sheep", "title": "ship / sheep", "a": "i", "b": "ii", "pairs": [["ship", "sheep"], ["bit", "beat"], ["live", "leave"], ["fill", "feel"], ["sit", "seat"], ["hit", "heat"], ["chip", "cheap"]], "tip": "Short /ɪ/ is relaxed and quick. Long /iː/ is a tense smile, held longer."}, {"id": "cat-cut", "title": "cat / cut", "a": "ae", "b": "uh", "pairs": [["cat", "cut"], ["hat", "hut"], ["bag", "bug"], ["cap", "cup"], ["ran", "run"], ["fan", "fun"]], "tip": "/æ/: jaw wide open, lips spread. /ʌ/: jaw half open, everything relaxed — a short \"uh\"."}, {"id": "bad-bed", "title": "bad / bed", "a": "ae", "b": "e", "pairs": [["bad", "bed"], ["pan", "pen"], ["man", "men"], ["sad", "said"], ["bat", "bet"], ["tan", "ten"]], "tip": "/æ/ opens the jaw much more than /e/. Put a finger on your chin and feel it drop."}, {"id": "full-fool", "title": "full / fool", "a": "u", "b": "uu", "pairs": [["full", "fool"], ["pull", "pool"], ["look", "luke"], ["soot", "suit"]], "tip": "/ʊ/ is short with loose lips. /uː/ is long with tight, round lips."}, {"id": "light-right", "title": "light / right", "a": "l", "b": "r", "pairs": [["light", "right"], ["lead", "read"], ["long", "wrong"], ["lock", "rock"], ["glass", "grass"], ["fly", "fry"], ["play", "pray"]], "tip": "/l/: tongue tip touches behind the top teeth. /r/: tongue touches nothing."}, {"id": "think-sink", "title": "think / sink", "a": "th", "b": "s", "pairs": [["think", "sink"], ["thin", "sin"], ["thick", "sick"], ["path", "pass"], ["mouth", "mouse"]], "tip": "/θ/: tongue between the teeth. /s/: tongue behind the teeth, a hissing sound."}, {"id": "three-tree", "title": "three / tree", "a": "th", "b": "t", "pairs": [["three", "tree"], ["thin", "tin"], ["thank", "tank"], ["both", "boat"]], "tip": "/θ/ is a soft continuous blow. /t/ is a quick stop-and-pop."}, {"id": "vet-wet", "title": "vet / wet", "a": "v", "b": "w", "pairs": [["vet", "wet"], ["vest", "west"], ["vine", "wine"], ["vow", "wow"]], "tip": "/v/: top teeth touch the bottom lip and buzz. /w/: round lips, teeth don't touch."}, {"id": "berry-very", "title": "berry / very", "a": "b", "b": "v", "pairs": [["berry", "very"], ["ban", "van"], ["best", "vest"], ["boat", "vote"]], "tip": "/b/: both lips close and pop. /v/: teeth on lip, buzzing."}, {"id": "fan-van", "title": "fan / van", "a": "f", "b": "v", "pairs": [["fan", "van"], ["fine", "vine"], ["ferry", "very"], ["safe", "save"]], "tip": "Same mouth shape. /f/ is just air; /v/ adds voice — feel your throat buzz."}, {"id": "ship-chip", "title": "ship / chip", "a": "sh", "b": "ch", "pairs": [["ship", "chip"], ["shoe", "chew"], ["wash", "watch"], ["share", "chair"]], "tip": "/ʃ/ flows. /tʃ/ starts with a stop, like \"t\" + \"sh\"."}, {"id": "sin-sing", "title": "sin / sing", "a": "n", "b": "ng", "pairs": [["sin", "sing"], ["thin", "thing"], ["ran", "rang"], ["win", "wing"]], "tip": "/n/: tongue tip up front. /ŋ/: back of the tongue up, tip stays down."}, {"id": "bed-bet", "title": "bed / bet", "a": "d", "b": "t", "pairs": [["bed", "bet"], ["card", "cart"], ["ride", "right"], ["had", "hat"]], "tip": "Before a voiced ending (/d/), the vowel is longer. \"bed\" is longer than \"bet\"."}], "sounds": [["i", "short", "kit", "Short and relaxed. Tongue high but loose, lips neutral."], ["ii", "long", "fleece", "Long. Smile, tongue high and tense."], ["e", "short", "dress", "Jaw half open, lips slightly spread."], ["ae", "short", "trap", "Jaw wide open, lips spread, tongue low and forward."], ["uh", "short", "strut", "Short \"uh\": jaw half open, tongue resting in the middle."], ["lot", "short", "lot", "US: open, unrounded like \"father\". UK: short with rounded lips."], ["aw", "long", "thought", "Rounded lips, tongue low at the back. Long in British English."], ["u", "short", "foot", "Short, lips loosely rounded."], ["uu", "long", "goose", "Long, lips tight and round."], ["schwa", "short", "about", "The lazy middle vowel in unstressed syllables. Everything relaxed."], ["er", "rvow", "nurse", "US: tongue pulled back for an r-sound. UK: long middle vowel, no r."], ["ar", "rvow", "start", "US: open \"ah\" + r. UK: long open \"ah\", no r."], ["or", "rvow", "north", "US: rounded \"aw\" + r. UK: long rounded \"aw\", no r."], ["bath", "short", "bath", "US: like \"cat\". UK (south): long \"ah\" like \"car\"."], ["ei", "long", "face", "Glide from \"e\" to \"ee\"."], ["ai", "diph", "price", "Glide from open \"a\" to \"ee\"."], ["oi", "diph", "choice", "Glide from rounded \"aw\" to \"ee\"."], ["au", "diph", "mouth", "Glide from open \"a\" to rounded \"oo\"."], ["ou", "long", "goat", "US: round lips, rounder still. UK: start relaxed in the middle, then round."], ["ear", "rvow", "near", "US: \"ee\" + r. UK: \"ee\" gliding to a relaxed \"uh\"."], ["air", "rvow", "square", "US: \"e\" + r. UK: a long \"e\" with no r."], ["p", "cons", "pen", "Lips close, then pop. A puff of air at the start of a word."], ["b", "cons", "big", "Lips close and pop, with voice."], ["t", "cons", "top", "Tongue tip on the ridge behind the teeth, then release. Americans often flap it between vowels: \"water\" = \"wa-der\"."], ["d", "cons", "dog", "Like t, with voice."], ["k", "cons", "cat", "Back of the tongue against the soft palate, release with air."], ["g", "cons", "go", "Like k, with voice."], ["f", "cons", "fish", "Top teeth on the bottom lip, blow."], ["v", "cons", "van", "Top teeth on the bottom lip, buzz."], ["th", "cons", "think", "Tongue tip between the teeth, blow (no voice)."], ["dh", "cons", "this", "Tongue tip between the teeth, buzz (with voice)."], ["s", "cons", "sun", "Tongue behind the top teeth, hiss."], ["z", "cons", "zoo", "Like s, with voice — a bee buzz."], ["sh", "cons", "shop", "Lips pushed forward and round, tongue a little back. A soft rush."], ["zh", "cons", "vision", "Like sh, with voice."], ["ch", "cons", "chip", "\"t\" + \"sh\" together, short."], ["j", "cons", "jam", "\"d\" + \"zh\" together, with voice."], ["h", "cons", "hat", "Just breath from the throat."], ["m", "cons", "man", "Lips closed, hum."], ["n", "cons", "no", "Tongue tip up behind the teeth, hum through the nose."], ["ng", "cons", "sing", "Back of the tongue up, hum through the nose. No hard g after it."], ["l", "cons", "leg", "Tongue tip touches the ridge behind the top teeth."], ["r", "cons", "red", "Tongue tip touches nothing, pulled back; lips a little round."], ["w", "cons", "wet", "Round lips quickly, then open."], ["y", "cons", "yes", "Tongue high like \"ee\", then glide."]], "stress": [{"id": "st-nv", "title": "Nouns vs verbs", "tip": "Two-syllable nouns usually stress the first syllable; verbs often the second. Same spelling, different meaning!", "words": [{"w": "record", "syl": ["re", "cord"], "s": 0, "say": "a record", "m": "noun: a written note; a music disc"}, {"w": "record", "syl": ["re", "cord"], "s": 1, "say": "to record", "m": "verb: to save sound or video"}, {"w": "present", "syl": ["pre", "sent"], "s": 0, "say": "a present", "m": "noun: a gift"}, {"w": "present", "syl": ["pre", "sent"], "s": 1, "say": "to present", "m": "verb: to show to people"}, {"w": "object", "syl": ["ob", "ject"], "s": 0, "say": "an object", "m": "noun: a thing"}, {"w": "object", "syl": ["ob", "ject"], "s": 1, "say": "to object", "m": "verb: to say you disagree"}, {"w": "table", "syl": ["ta", "ble"], "s": 0, "m": "furniture you eat at"}, {"w": "window", "syl": ["win", "dow"], "s": 0, "m": "glass in a wall"}, {"w": "begin", "syl": ["be", "gin"], "s": 1, "m": "to start"}, {"w": "decide", "syl": ["de", "cide"], "s": 1, "m": "to choose"}]}, {"id": "st-fam", "title": "Stress moves in word families", "tip": "Add a suffix and the strong syllable can jump. Listen to the beat move.", "words": [{"w": "photograph", "syl": ["pho", "to", "graph"], "s": 0, "m": "a picture from a camera"}, {"w": "photographer", "syl": ["pho", "to", "gra", "pher"], "s": 1, "m": "a person who takes photos"}, {"w": "photographic", "syl": ["pho", "to", "gra", "phic"], "s": 2, "m": "about photos"}, {"w": "economy", "syl": ["e", "co", "no", "my"], "s": 1, "m": "the money system of a country"}, {"w": "economic", "syl": ["e", "co", "no", "mic"], "s": 2, "m": "about the economy"}, {"w": "politics", "syl": ["po", "li", "tics"], "s": 0, "m": "government and power"}, {"w": "political", "syl": ["po", "li", "ti", "cal"], "s": 1, "m": "about politics"}, {"w": "politician", "syl": ["po", "li", "ti", "cian"], "s": 2, "m": "a person in politics"}]}, {"id": "st-suf", "title": "Suffix rules", "tip": "-tion, -sion, -ic, -ical and -ity: stress the syllable just before the ending.", "words": [{"w": "information", "syl": ["in", "for", "ma", "tion"], "s": 2, "m": "facts about something"}, {"w": "education", "syl": ["e", "du", "ca", "tion"], "s": 2, "m": "learning at school"}, {"w": "conversation", "syl": ["con", "ver", "sa", "tion"], "s": 2, "m": "a talk between people"}, {"w": "fantastic", "syl": ["fan", "tas", "tic"], "s": 1, "m": "wonderful"}, {"w": "university", "syl": ["u", "ni", "ver", "si", "ty"], "s": 2, "m": "a place of higher learning"}, {"w": "ability", "syl": ["a", "bi", "li", "ty"], "s": 1, "m": "being able to do something"}, {"w": "decision", "syl": ["de", "ci", "sion"], "s": 1, "m": "a choice you make"}]}, {"id": "st-usuk", "title": "American vs British stress", "tip": "Some words put the beat in a different place depending on the accent.", "words": [{"w": "garage", "syl": ["ga", "rage"], "s": {"us": 1, "uk": 0}, "m": "a building for a car"}, {"w": "ballet", "syl": ["bal", "let"], "s": {"us": 1, "uk": 0}, "m": "a classical dance"}, {"w": "advertisement", "syl": ["ad", "ver", "tise", "ment"], "s": {"us": 0, "uk": 1}, "m": "a notice selling something"}, {"w": "address", "syl": ["ad", "dress"], "s": {"us": 0, "uk": 1}, "say": "my address", "m": "where you live"}, {"w": "café", "syl": ["ca", "fé"], "s": {"us": 1, "uk": 0}, "m": "a small coffee shop"}, {"w": "weekend", "syl": ["week", "end"], "s": {"us": 0, "uk": 1}, "m": "Saturday and Sunday"}]}], "flow": [{"id": "fl-rhythm", "title": "Strong and weak words", "tip": "Nouns, main verbs, adjectives and question words are strong. Little words (a, to, of, for, can, you) are quick and soft. The strong beats come at an even pace — like a drum.", "items": [{"t": "I want to buy a new car.", "m": "I *want (to) *buy (a) *new *car."}, {"t": "She went to the shop for some bread.", "m": "She *went (to) (the) *shop (for) (some) *bread."}, {"t": "Can you help me with my bags?", "m": "(Can) (you) *help (me) (with) (my) *bags?"}, {"t": "Cats eat fish.", "m": "*Cats *eat *fish.", "note": "Three beats…"}, {"t": "The cats will eat the fish.", "m": "(The) *cats (will) *eat (the) *fish.", "note": "…still three beats, same time. The small words squeeze in."}]}, {"id": "fl-weak", "title": "Weak forms", "tip": "Small words lose their full vowel and become a quick \"uh\" (/ə/).", "items": [{"t": "a cup of tea", "m": "(a) *cup_(of) *tea", "say": "uh-CUP-uh-TEA"}, {"t": "fish and chips", "m": "*fish_(and) *chips", "say": "FISH-n-CHIPS"}, {"t": "I was there.", "m": "I (was) *there.", "say": "I wəz THERE"}, {"t": "Where are you from?", "m": "*Where (are) (you) *from?", "say": "WHERE-ə-yə-FROM"}, {"t": "What do you want?", "m": "*What (do) (you) *want?", "say": {"us": "WHA-dyə-WANT", "uk": "WOT-dyə-WONT"}}, {"t": "I can swim.", "m": "I (can) *swim.", "say": "I kən SWIM", "note": "But \"Yes, I CAN!\" is strong: /kæn/."}]}, {"id": "fl-link", "title": "Linking words", "tip": "When a word ends in a consonant and the next starts with a vowel, slide the consonant across. Between two vowels, add a tiny \"w\" or \"y\".", "items": [{"t": "Turn it off.", "m": "*Turn_it_*off.", "say": "tur-ni-TOFF"}, {"t": "Pick it up.", "m": "*Pick_it_*up.", "say": "pi-ki-TUP"}, {"t": "an apple", "m": "(an)_*apple", "say": "uh-NAP-ple"}, {"t": "Not at all.", "m": "*Not_at_*all.", "say": {"us": "na-də-DALL", "uk": "no-tə-TALL"}}, {"t": "Go out.", "m": "*Go_*out.", "say": "go-(w)OUT"}, {"t": "I see it.", "m": "I *see_it.", "say": "I SEE-(y)it"}]}, {"id": "fl-drop", "title": "Disappearing sounds", "tip": "In normal speed, a t or d between two consonants often disappears. Faded letters are not said.", "items": [{"t": "next day", "m": "*nex[t] *day"}, {"t": "last night", "m": "*las[t] *night"}, {"t": "I don't know.", "m": "I *don'[t] *know."}, {"t": "sandwich", "m": "*san[d]wich"}, {"t": "handbag", "m": "*han[d]bag"}, {"t": "Christmas", "m": "*Chris[t]mas"}]}, {"id": "fl-t", "title": "The letter T", "tip": "American: a t between vowels becomes a soft quick \"d\" (a flap). British: a clear t in careful speech; in casual speech often a small catch in the throat.", "items": [{"t": "water", "m": "*wa_ter", "say": {"us": "WA-der", "uk": "WAW-tə"}}, {"t": "better", "m": "*bet_ter", "say": {"us": "BED-er", "uk": "BET-ə"}}, {"t": "a lot of people", "m": "(a) *lot_(of) *people", "say": {"us": "uh-LA-də-PEOPLE", "uk": "uh-LOT-ə-PEOPLE"}}, {"t": "Get up!", "m": "*Get_*up!", "say": {"us": "ge-DUP", "uk": "ge-TUP"}}, {"t": "city", "m": "*ci_ty", "say": {"us": "SI-dee", "uk": "SI-tee"}}]}, {"id": "fl-tune", "title": "Intonation", "tip": "Yes/no questions usually go up at the end. Wh- questions and statements go down. In lists, up, up… down.", "items": [{"t": "Are you ready?", "m": "(Are) (you) *ready? ↗"}, {"t": "Where do you live?", "m": "*Where (do) (you) *live? ↘"}, {"t": "I live in Amsterdam.", "m": "I *live (in) *Amsterdam. ↘"}, {"t": "Red, green, and blue.", "m": "*Red ↗ *green ↗ (and) *blue. ↘"}, {"t": "Really?", "m": "*Really? ↗", "note": "Surprised: start low, go high."}]}], "placement": [{"level": 1, "t": "The fat cat sat on a red bed.", "keys": ["fat", "cat", "sat", "red", "bed"], "focus": "short vowels"}, {"level": 2, "t": "I like to bake a cake by the lake.", "keys": ["like", "bake", "cake", "lake"], "focus": "long vowels"}, {"level": 3, "t": "Three girls ride very light bikes.", "keys": ["three", "girls", "ride", "very", "light", "bikes"], "focus": "th, r/l, v, vowel + r"}, {"level": 4, "t": "The photographer took a photograph for the economy report.", "keys": ["photographer", "photograph", "economy", "report"], "focus": "word stress"}, {"level": 5, "t": "Turn it off and pick it up, would you?", "keys": ["turn", "it", "off", "pick", "up", "would", "you"], "focus": "linking and flow"}], "placeListen": [["cat", "cut", 1], ["bad", "bed", 1], ["ship", "sheep", 2], ["full", "fool", 2], ["light", "right", 3], ["think", "sink", 3], ["vet", "wet", 3], ["sin", "sing", 3]], "ipa": {"june": {"us": "dʒuːn", "uk": "dʒuːn"}, "about": {"us": "əbaʊt", "uk": "əbˈaʊt"}, "back": {"us": "bæk", "uk": "bæk"}, "bad": {"us": "bæd", "uk": "bæd"}, "bag": {"us": "bæg", "uk": "bæg"}, "bake": {"us": "beɪk", "uk": "beɪk"}, "ban": {"us": "bæn", "uk": "bæn"}, "bar": {"us": "bɑr", "uk": "bɑː"}, "bat": {"us": "bæt", "uk": "bæt"}, "bath": {"us": "bæθ", "uk": "bɑːθ"}, "beat": {"us": "biːt", "uk": "biːt"}, "bed": {"us": "bɛd", "uk": "bɛd"}, "beep": {"us": "biːp", "uk": "biːp"}, "berry": {"us": "bɛri", "uk": "bɛri"}, "best": {"us": "bɛst", "uk": "bɛst"}, "bet": {"us": "bɛt", "uk": "bɛt"}, "big": {"us": "bɪg", "uk": "bɪg"}, "bit": {"us": "bɪt", "uk": "bɪt"}, "black": {"us": "blæk", "uk": "blæk"}, "bled": {"us": "blɛd", "uk": "blɛd"}, "block": {"us": "blɑk", "uk": "blɒk"}, "boat": {"us": "boʊt", "uk": "bəʊt"}, "boil": {"us": "bɔɪl", "uk": "bɔɪl"}, "bone": {"us": "boʊn", "uk": "bəʊn"}, "born": {"us": "bɔrn", "uk": "bɔːn"}, "both": {"us": "boʊθ", "uk": "bəʊθ"}, "brass": {"us": "bræs", "uk": "brɑːs"}, "brown": {"us": "braʊn", "uk": "braʊn"}, "bug": {"us": "bʌg", "uk": "bɐg"}, "bun": {"us": "bʌn", "uk": "bɐn"}, "burn": {"us": "bɝn", "uk": "bɜːn"}, "cake": {"us": "keɪk", "uk": "keɪk"}, "cap": {"us": "kæp", "uk": "kæp"}, "car": {"us": "kɑr", "uk": "kɑː"}, "card": {"us": "kɑrd", "uk": "kɑːd"}, "cart": {"us": "kɑrt", "uk": "kɑːt"}, "cat": {"us": "kæt", "uk": "kæt"}, "chair": {"us": "tʃɛr", "uk": "tʃɛə"}, "cheap": {"us": "tʃiːp", "uk": "tʃiːp"}, "chew": {"us": "tʃuː", "uk": "tʃuː"}, "chip": {"us": "tʃɪp", "uk": "tʃɪp"}, "choice": {"us": "tʃɔɪs", "uk": "tʃɔɪs"}, "chop": {"us": "tʃɑp", "uk": "tʃɒp"}, "churn": {"us": "tʃɝn", "uk": "tʃɜːn"}, "class": {"us": "klæs", "uk": "klɑːs"}, "clay": {"us": "kleɪ", "uk": "kleɪ"}, "clock": {"us": "klɑk", "uk": "klɒk"}, "clown": {"us": "klaʊn", "uk": "klaʊn"}, "coil": {"us": "kɔɪl", "uk": "kɔɪl"}, "cone": {"us": "koʊn", "uk": "kəʊn"}, "corn": {"us": "kɔrn", "uk": "kɔːn"}, "cot": {"us": "kɑt", "uk": "kɒt"}, "crack": {"us": "kræk", "uk": "kræk"}, "crown": {"us": "kraʊn", "uk": "kraʊn"}, "cup": {"us": "kʌp", "uk": "kɐp"}, "cut": {"us": "kʌt", "uk": "kɐt"}, "day": {"us": "deɪ", "uk": "deɪ"}, "deep": {"us": "diːp", "uk": "diːp"}, "den": {"us": "dɛn", "uk": "dɛn"}, "dig": {"us": "dɪg", "uk": "dɪg"}, "dirt": {"us": "dɝt", "uk": "dɜːt"}, "dish": {"us": "dɪʃ", "uk": "dɪʃ"}, "dog": {"us": "dɔg", "uk": "dɒg"}, "dot": {"us": "dɑt", "uk": "dɒt"}, "down": {"us": "daʊn", "uk": "daʊn"}, "dress": {"us": "drɛs", "uk": "drɛs"}, "drip": {"us": "drɪp", "uk": "drɪp"}, "drone": {"us": "droʊn", "uk": "drəʊn"}, "drop": {"us": "drɑp", "uk": "drɒp"}, "drug": {"us": "drʌg", "uk": "drɐg"}, "dune": {"us": "duːn", "uk": "djuːn"}, "face": {"us": "feɪs", "uk": "feɪs"}, "fan": {"us": "fæn", "uk": "fæn"}, "far": {"us": "fɑr", "uk": "fɑː"}, "fat": {"us": "fæt", "uk": "fæt"}, "fed": {"us": "fɛd", "uk": "fɛd"}, "feel": {"us": "fiːl", "uk": "fiːl"}, "ferry": {"us": "fɛri", "uk": "fɛri"}, "fig": {"us": "fɪg", "uk": "fɪg"}, "fill": {"us": "fɪl", "uk": "fɪl"}, "fine": {"us": "faɪn", "uk": "faɪn"}, "fish": {"us": "fɪʃ", "uk": "fɪʃ"}, "flat": {"us": "flæt", "uk": "flæt"}, "fleece": {"us": "fliːs", "uk": "fliːs"}, "flirt": {"us": "flɝt", "uk": "flɜːt"}, "flock": {"us": "flɑk", "uk": "flɒk"}, "fly": {"us": "flaɪ", "uk": "flaɪ"}, "fog": {"us": "fɑg", "uk": "fɒg"}, "foil": {"us": "fɔɪl", "uk": "fɔɪl"}, "fool": {"us": "fuːl", "uk": "fuːl"}, "foot": {"us": "fʊt", "uk": "fʊt"}, "frog": {"us": "frɑg", "uk": "frɒg"}, "frown": {"us": "fraʊn", "uk": "fraʊn"}, "fry": {"us": "fraɪ", "uk": "fraɪ"}, "full": {"us": "fʊl", "uk": "fʊl"}, "fun": {"us": "fʌn", "uk": "fɐn"}, "glass": {"us": "glæs", "uk": "glɑːs"}, "go": {"us": "goʊ", "uk": "gəʊ"}, "goat": {"us": "goʊt", "uk": "gəʊt"}, "goose": {"us": "guːs", "uk": "guːs"}, "gown": {"us": "gaʊn", "uk": "gaʊn"}, "grass": {"us": "græs", "uk": "grɑːs"}, "gray": {"us": "greɪ", "uk": "greɪ"}, "had": {"us": "hæd", "uk": "həd"}, "hat": {"us": "hæt", "uk": "hæt"}, "heat": {"us": "hiːt", "uk": "hiːt"}, "hen": {"us": "hɛn", "uk": "hɛn"}, "hip": {"us": "hɪp", "uk": "hɪp"}, "hit": {"us": "hɪt", "uk": "hɪt"}, "hop": {"us": "hɑp", "uk": "hɒp"}, "horn": {"us": "hɔrn", "uk": "hɔːn"}, "hot": {"us": "hɑt", "uk": "hɒt"}, "hug": {"us": "hʌg", "uk": "hɐg"}, "hut": {"us": "hʌt", "uk": "hɐt"}, "jam": {"us": "dʒæm", "uk": "dʒæm"}, "jar": {"us": "dʒɑr", "uk": "dʒɑː"}, "jeep": {"us": "dʒiːp", "uk": "dʒiːp"}, "jig": {"us": "dʒɪg", "uk": "dʒɪg"}, "jog": {"us": "dʒɑg", "uk": "dʒɒg"}, "jug": {"us": "dʒʌg", "uk": "dʒɐg"}, "keep": {"us": "kiːp", "uk": "kiːp"}, "king": {"us": "kɪŋ", "uk": "kɪŋ"}, "kit": {"us": "kɪt", "uk": "kɪt"}, "knock": {"us": "nɑk", "uk": "nɒk"}, "lake": {"us": "leɪk", "uk": "leɪk"}, "lead": {"us": "lɛd", "uk": "liːd"}, "leave": {"us": "liːv", "uk": "liːv"}, "led": {"us": "lɛd", "uk": "lɛd"}, "leg": {"us": "lɛg", "uk": "lɛg"}, "light": {"us": "laɪt", "uk": "laɪt"}, "line": {"us": "laɪn", "uk": "laɪn"}, "lip": {"us": "lɪp", "uk": "lɪp"}, "live": {"us": "laɪv", "uk": "lɪv"}, "lock": {"us": "lɑk", "uk": "lɒk"}, "log": {"us": "lɔg", "uk": "lɒg"}, "long": {"us": "lɔŋ", "uk": "lɒŋ"}, "look": {"us": "lʊk", "uk": "lʊk"}, "lot": {"us": "lɑt", "uk": "lɒt"}, "luke": {"us": "luːk", "uk": "luːk"}, "make": {"us": "meɪk", "uk": "meɪk"}, "man": {"us": "mæn", "uk": "mæn"}, "mat": {"us": "mæt", "uk": "mæt"}, "meat": {"us": "miːt", "uk": "miːt"}, "men": {"us": "mɛn", "uk": "mɛn"}, "mine": {"us": "maɪn", "uk": "maɪn"}, "mouse": {"us": "maʊs", "uk": "maʊs"}, "mouth": {"us": "maʊθ", "uk": "maʊθ"}, "mug": {"us": "mʌg", "uk": "mɐg"}, "near": {"us": "nɪr", "uk": "nɪə"}, "neat": {"us": "niːt", "uk": "niːt"}, "nine": {"us": "naɪn", "uk": "naɪn"}, "no": {"us": "noʊ", "uk": "nəʊ"}, "north": {"us": "nɔrθ", "uk": "nɔːθ"}, "nurse": {"us": "nɝs", "uk": "nɜːs"}, "oil": {"us": "ɔɪl", "uk": "ɔɪl"}, "pack": {"us": "pæk", "uk": "pæk"}, "pan": {"us": "pæn", "uk": "pæn"}, "pass": {"us": "pæs", "uk": "pɑːs"}, "path": {"us": "pæθ", "uk": "pɑːθ"}, "pen": {"us": "pɛn", "uk": "pɛn"}, "phone": {"us": "foʊn", "uk": "fəʊn"}, "pig": {"us": "pɪg", "uk": "pɪg"}, "pin": {"us": "pɪn", "uk": "pɪn"}, "pine": {"us": "paɪn", "uk": "paɪn"}, "play": {"us": "pleɪ", "uk": "pleɪ"}, "plug": {"us": "plʌg", "uk": "plɐg"}, "pool": {"us": "puːl", "uk": "puːl"}, "pot": {"us": "pɑt", "uk": "pɒt"}, "pray": {"us": "preɪ", "uk": "preɪ"}, "price": {"us": "praɪs", "uk": "praɪs"}, "prune": {"us": "pruːn", "uk": "pruːn"}, "pull": {"us": "pʊl", "uk": "pʊl"}, "rake": {"us": "reɪk", "uk": "reɪk"}, "ran": {"us": "ræn", "uk": "ræn"}, "rang": {"us": "ræŋ", "uk": "ræŋ"}, "rat": {"us": "ræt", "uk": "ræt"}, "read": {"us": "rɛd", "uk": "riːd"}, "red": {"us": "rɛd", "uk": "rɛd"}, "ride": {"us": "raɪd", "uk": "raɪd"}, "right": {"us": "raɪt", "uk": "raɪt"}, "ring": {"us": "rɪŋ", "uk": "rɪŋ"}, "rock": {"us": "rɑk", "uk": "rɒk"}, "rug": {"us": "rʌg", "uk": "rɐg"}, "run": {"us": "rʌn", "uk": "rɐn"}, "sack": {"us": "sæk", "uk": "sæk"}, "sad": {"us": "sæd", "uk": "sæd"}, "safe": {"us": "seɪf", "uk": "seɪf"}, "said": {"us": "sɛd", "uk": "sɛd"}, "sat": {"us": "sæt", "uk": "sæt"}, "save": {"us": "seɪv", "uk": "seɪv"}, "say": {"us": "seɪ", "uk": "seɪ"}, "scar": {"us": "skɑr", "uk": "skɑː"}, "scorn": {"us": "skɔrn", "uk": "skɔːn"}, "seat": {"us": "siːt", "uk": "siːt"}, "shake": {"us": "ʃeɪk", "uk": "ʃeɪk"}, "share": {"us": "ʃɛr", "uk": "ʃɛə"}, "shed": {"us": "ʃɛd", "uk": "ʃɛd"}, "sheep": {"us": "ʃiːp", "uk": "ʃiːp"}, "ship": {"us": "ʃɪp", "uk": "ʃɪp"}, "shirt": {"us": "ʃɝt", "uk": "ʃɜːt"}, "shoe": {"us": "ʃuː", "uk": "ʃuː"}, "shop": {"us": "ʃɑp", "uk": "ʃɒp"}, "shot": {"us": "ʃɑt", "uk": "ʃɒt"}, "sick": {"us": "sɪk", "uk": "sɪk"}, "sin": {"us": "sɪn", "uk": "sɪn"}, "sing": {"us": "sɪŋ", "uk": "sɪŋ"}, "sink": {"us": "sɪŋk", "uk": "sɪŋk"}, "sip": {"us": "sɪp", "uk": "sɪp"}, "sit": {"us": "sɪt", "uk": "sɪt"}, "skin": {"us": "skɪn", "uk": "skɪn"}, "skirt": {"us": "skɝt", "uk": "skɜːt"}, "sled": {"us": "slɛd", "uk": "slɛd"}, "sleep": {"us": "sliːp", "uk": "sliːp"}, "snack": {"us": "snæk", "uk": "snæk"}, "snake": {"us": "sneɪk", "uk": "sneɪk"}, "soil": {"us": "sɔɪl", "uk": "sɔɪl"}, "soot": {"us": "sʊt", "uk": "suːt"}, "spine": {"us": "spaɪn", "uk": "spaɪn"}, "spoil": {"us": "spɔɪl", "uk": "spɔɪl"}, "spot": {"us": "spɑt", "uk": "spɒt"}, "spray": {"us": "spreɪ", "uk": "spreɪ"}, "spring": {"us": "sprɪŋ", "uk": "sprɪŋ"}, "spun": {"us": "spʌn", "uk": "spɐn"}, "spurn": {"us": "spɝn", "uk": "spɜːn"}, "square": {"us": "skwɛr", "uk": "skwɛə"}, "squirt": {"us": "skwɝt", "uk": "skwɜːt"}, "stack": {"us": "stæk", "uk": "stæk"}, "star": {"us": "stɑr", "uk": "stɑː"}, "start": {"us": "stɑrt", "uk": "stɑːt"}, "steep": {"us": "stiːp", "uk": "stiːp"}, "stone": {"us": "stoʊn", "uk": "stəʊn"}, "stop": {"us": "stɑp", "uk": "stɒp"}, "strut": {"us": "strʌt", "uk": "strɐt"}, "stun": {"us": "stʌn", "uk": "stɐn"}, "suit": {"us": "suːt", "uk": "suːt"}, "sun": {"us": "sʌn", "uk": "sɐn"}, "sweep": {"us": "swiːp", "uk": "swiːp"}, "swing": {"us": "swɪŋ", "uk": "swɪŋ"}, "swish": {"us": "swɪʃ", "uk": "swɪʃ"}, "tan": {"us": "tæn", "uk": "tæn"}, "tank": {"us": "tæŋk", "uk": "tæŋk"}, "ten": {"us": "tɛn", "uk": "tɛn"}, "thank": {"us": "θæŋk", "uk": "θæŋk"}, "then": {"us": "ðɛn", "uk": "ðɛn"}, "thick": {"us": "θɪk", "uk": "θɪk"}, "thin": {"us": "θɪn", "uk": "θɪn"}, "thing": {"us": "θɪŋ", "uk": "θɪŋ"}, "think": {"us": "θɪŋk", "uk": "θɪŋk"}, "this": {"us": "ðɪs", "uk": "ðɪs"}, "thorn": {"us": "θɔrn", "uk": "θɔːn"}, "thought": {"us": "θɔt", "uk": "θɔːt"}, "three": {"us": "θriː", "uk": "θriː"}, "tin": {"us": "tɪn", "uk": "tɪn"}, "tone": {"us": "toʊn", "uk": "təʊn"}, "top": {"us": "tɑp", "uk": "tɒp"}, "torn": {"us": "tɔrn", "uk": "tɔːn"}, "town": {"us": "taʊn", "uk": "taʊn"}, "track": {"us": "træk", "uk": "træk"}, "trap": {"us": "træp", "uk": "træp"}, "tray": {"us": "treɪ", "uk": "treɪ"}, "treat": {"us": "triːt", "uk": "triːt"}, "tree": {"us": "triː", "uk": "triː"}, "trip": {"us": "trɪp", "uk": "trɪp"}, "tune": {"us": "tuːn", "uk": "tjuːn"}, "turn": {"us": "tɝn", "uk": "tɜːn"}, "twig": {"us": "twɪg", "uk": "twɪg"}, "van": {"us": "væn", "uk": "væn"}, "very": {"us": "vɛri", "uk": "vɛri"}, "vest": {"us": "vɛst", "uk": "vɛst"}, "vet": {"us": "vɛt", "uk": "vɛt"}, "vine": {"us": "vaɪn", "uk": "vaɪn"}, "vision": {"us": "vɪʒən", "uk": "vˈɪʒən"}, "vote": {"us": "voʊt", "uk": "vəʊt"}, "vow": {"us": "vaʊ", "uk": "vaʊ"}, "wake": {"us": "weɪk", "uk": "weɪk"}, "wash": {"us": "wɑʃ", "uk": "wɒʃ"}, "watch": {"us": "wɑtʃ", "uk": "wɒtʃ"}, "way": {"us": "weɪ", "uk": "weɪ"}, "wed": {"us": "wɛd", "uk": "wɛd"}, "west": {"us": "wɛst", "uk": "wɛst"}, "wet": {"us": "wɛt", "uk": "wɛt"}, "wheat": {"us": "wiːt", "uk": "wiːt"}, "when": {"us": "wɛn", "uk": "wɛn"}, "wig": {"us": "wɪg", "uk": "wɪg"}, "win": {"us": "wɪn", "uk": "wɪn"}, "wine": {"us": "waɪn", "uk": "waɪn"}, "wing": {"us": "wɪŋ", "uk": "wɪŋ"}, "wish": {"us": "wɪʃ", "uk": "wɪʃ"}, "worn": {"us": "wɔrn", "uk": "wɔːn"}, "wow": {"us": "waʊ", "uk": "waʊ"}, "wrong": {"us": "rɔŋ", "uk": "rɒŋ"}, "yes": {"us": "jɛs", "uk": "jɛs"}, "zip": {"us": "zɪp", "uk": "zɪp"}, "zone": {"us": "zoʊn", "uk": "zəʊn"}, "zoo": {"us": "zuː", "uk": "zuː"}}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM={i:['ɪ','ɪ'],ii:['iː','iː'],e:['ɛ','e'],ae:['æ','æ'],uh:['ʌ','ʌ'],lot:['ɑ','ɒ'],aw:['ɔ','ɔː'],u:['ʊ','ʊ'],uu:['uː','uː'],schwa:['ə','ə'],er:['ɝ','ɜː'],ar:['ɑr','ɑː'],or:['ɔr','ɔː'],bath:['æ','ɑː'],ei:['eɪ','eɪ'],ai:['aɪ','aɪ'],oi:['ɔɪ','ɔɪ'],au:['aʊ','aʊ'],ou:['oʊ','əʊ'],ear:['ɪr','ɪə'],air:['ɛr','eə'],
+ p:['p','p'],b:['b','b'],t:['t','t'],d:['d','d'],k:['k','k'],g:['g','g'],f:['f','f'],v:['v','v'],th:['θ','θ'],dh:['ð','ð'],s:['s','s'],z:['z','z'],sh:['ʃ','ʃ'],zh:['ʒ','ʒ'],ch:['tʃ','tʃ'],j:['dʒ','dʒ'],h:['h','h'],m:['m','m'],n:['n','n'],ng:['ŋ','ŋ'],l:['l','l'],r:['r','r'],w:['w','w'],y:['j','j']};
+D.levels.push({n:6,name:'Reading and shadowing',desc:'Long paragraphs and real interviews.'});
+const READ=[
+ {id:'rd-1',title:'My cat Sam',lv:'Easy',text:'My cat Sam is a big black cat. He naps on a red mat in the sun. When I get back from work, he runs to the door. I pick him up and give him a hug. He is fat, but he is fun.'},
+ {id:'rd-2',title:'The morning train',lv:'Easy+',text:'Every morning I take the train to work. I like to sit by the window and see the lake go by. The ride is quiet, so I make a plan for the day. By nine o\'clock I am at my desk with a cup of tea.'},
+ {id:'rd-3',title:'A day at the coast',lv:'Medium',text:'Last weekend we drove to the coast. The weather was perfect: bright, warm and very still. We walked along the shore, watched the birds, and had fresh fish for lunch. On the way home, we stopped at a small village with a lovely old church.'},
+ {id:'rd-4',title:'How travel has changed',lv:'Hard',text:'Travelling has changed a lot in the last twenty years. Today, most people research their destination online, compare prices in seconds, and book everything on their phone. But the best moments of a trip are often the ones nobody planned: a conversation with a stranger, a wrong turn that leads somewhere beautiful, or a meal you would never have chosen yourself.'},
+ {id:'rd-5',title:'Clear beats perfect',lv:'Hard+',text:'Good communication isn\'t about having a perfect accent. It\'s about being clear, being confident, and making it easy for people to follow you. If you stress the important words, link your sentences smoothly, and pause in the right places, people will understand you, even when a few sounds aren\'t exactly right. So don\'t aim for perfect. Aim for clear, and let fluency grow from there.'}
+];
+const DIG=['squ','sh','ch','th','wh','ph','kn','wr','qu'];
+let st={acc:'us',level:1,lesson:'a-t',focus:null,prog:{},start:null,view:'lesson'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sbs')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sbs',JSON.stringify({yt:st.yt,chunk:st.chunk,acc:st.acc,level:st.level,lesson:st.lesson,prog:st.prog,start:st.start}))}catch(e){}};
+const sym=id=>(SYM[id]||['',''])[st.acc==='us'?0:1];
+const ipaOf=w=>{const x=D.ipa[w.toLowerCase()];return x&&x[st.acc]?'/'+x[st.acc]+'/':''};
+const pick=v=>v&&typeof v==='object'?v[st.acc]:v;
+
+/* ---------- speech ---------- */
+const SS=window.speechSynthesis;let voices=[];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const dict=SR?true:null;
+function loadVoices(){try{voices=SS?SS.getVoices():[]}catch(e){voices=[]}showVoice()}
+function voiceFor(acc){const code=acc==='us'?'en-us':'en-gb';const L=voices.filter(v=>v.lang.replace('_','-').toLowerCase()===code);
+ const pref=acc==='us'?/samantha|google us|aria|jenny|ava|allison|alex/i:/daniel|google uk|serena|libby|sonia|kate|arthur/i;
+ return L.find(v=>pref.test(v.name))||L.find(v=>v.localService)||L[0]||null}
+let waited=false;
+function showVoice(){const v=voiceFor(st.acc);const name=st.acc==='us'?'American':'British';
+ $('voice').textContent=!SS?'This browser has no speech voices — try Chrome or Safari.':v?`Voice: ${v.name} (${name} English). No sound? Check silent mode and volume.`:voices.length?`No ${name} English voice on this device — the nearest English voice is used. Add one in your speech settings.`:waited?'Tap Hear — the default English voice will be used.':'Checking the voices on your device…'}
+if(SS){loadVoices();SS.onvoiceschanged=loadVoices}setTimeout(()=>{waited=true;showVoice()},2500);
+function speak(text,slow,onend){
+ if(!SS){onend&&onend();return}
+ try{const u=new SpeechSynthesisUtterance(text);const v=voiceFor(st.acc);if(v)u.voice=v;u.lang=st.acc==='us'?'en-US':'en-GB';u.rate=slow?.55:.9;
+  if(onend){u.onend=onend;u.onerror=onend}
+  if(SS.speaking||SS.pending)SS.cancel();SS.resume();SS.speak(u)}catch(e){onend&&onend()}
+}
+let heard='',listening=false,rec=null;
+function listen(btn,cb,cont){ // call straight from a click
+ if(!SR)return;
+ if(listening&&rec){rec.stop();return}
+ heard='';SS&&SS.cancel();
+ try{rec=new SR();rec.lang=st.acc==='us'?'en-US':'en-GB';rec.interimResults=false;rec.continuous=!!cont;rec.maxAlternatives=1;
+  rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ')};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')btn.dataset.err='Mic not allowed'};
+  rec.onend=()=>{listening=false;refreshMic();cb(heard.trim(),btn.dataset.err)};
+  rec.start();listening=true;refreshMic()}catch(e){listening=false}
+}
+/* record yourself and compare */
+const myAudio={};let mrec=null,mkey=null;
+async function recToggle(btn,key){
+ if(mrec&&mrec.state==='recording'){mrec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){btn.textContent='Recording not supported';return}
+ try{SS&&SS.cancel();const stream=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mrec=new MediaRecorder(stream);mkey=key;
+  mrec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mrec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(myAudio[key])URL.revokeObjectURL(myAudio[key]);myAudio[key]=URL.createObjectURL(new Blob(ch,{type:mrec.mimeType||'audio/mp4'}));mkey=null;
+   document.querySelectorAll(`[data-rec="${CSS.escape(key)}"]`).forEach(b=>{b.textContent='Record again';b.classList.remove('live')});
+   document.querySelectorAll(`[data-mine="${CSS.escape(key)}"],[data-cmp="${CSS.escape(key)}"]`).forEach(b=>b.hidden=false);
+   playMine(key)};
+  mrec.start();btn.textContent='Stop recording';btn.classList.add('live');
+ }catch(e){btn.textContent='Mic not allowed'}
+}
+function playMine(key){const u=myAudio[key];if(!u)return;const a=new Audio(u);a.play().catch(()=>{})}
+function recBtns(key){const has=!!myAudio[key];return `<button data-rec="${esc(key)}">${has?'Record again':'Record me'}</button><button data-mine="${esc(key)}" ${has?'':'hidden'}>Play mine</button><button data-cmp="${esc(key)}" ${has?'':'hidden'}>Compare</button>`}
+function refreshMic(){document.querySelectorAll('[data-mic]').forEach(b=>b.textContent=listening?'Stop':b.dataset.mic)}
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+
+/* ---------- lesson lists ---------- */
+function lessonsOf(n){
+ const L=D.lessons.filter(l=>l.level===n).map(l=>({id:l.id,type:'fam',label:l.title_override||((l.onset_lesson?l.words.slice(0,3).map(w=>w[0]).join(' / ')+' + ':'')+l.parts.map(p=>p[0]).join(l.onset_lesson?'':' + '))}));
+ if(n===3)D.pairs.forEach(p=>L.push({id:p.id,type:'pairs',label:p.title}));
+ if(n===4)D.stress.forEach(s=>L.push({id:s.id,type:'stress',label:s.title}));
+ if(n===5)D.flow.forEach(f=>L.push({id:f.id,type:'flow',label:f.title}));
+ if(n===6){READ.forEach(r=>L.push({id:r.id,type:'read',label:r.title}));L.push({id:'shadow',type:'shadow',label:'Shadow a video'})}
+ return L}
+const done=id=>(st.prog[id]||0)>=.8;
+function renderLevels(){
+ $('lvrow').innerHTML=D.levels.map(l=>{const ls=lessonsOf(l.n);const pc=Math.round(100*ls.filter(x=>done(x.id)).length/ls.length);
+  return `<button class="lv" data-lv="${l.n}" aria-pressed="${st.view!=='place'&&st.level===l.n}"><strong>Level ${l.n}</strong><span>${esc(l.name)}</span><small style="color:var(--soft);font-size:14px">${esc(l.desc)}</small><div class="bar"><i style="width:${pc}%"></i></div>${st.start===l.n?'<em class="tag">Start here</em>':''}</button>`}).join('');
+ $('place-note').textContent=st.start?`Your suggested start: Level ${st.start}. You can retake the test any time.`:'Read five sentences and take a short listening check to see where to start.';
+}
+function renderChips(){
+ if(st.view==='place'){$('chips').innerHTML='';return}
+ $('chips').innerHTML=lessonsOf(st.level).map(l=>`<button data-ls="${l.id}" aria-pressed="${l.id===st.lesson}">${esc(l.label)}${done(l.id)?'<small>✓</small>':''}</button>`).join('');
+}
+
+/* ---------- word families ---------- */
+function splitOnset(o){const out=[];let i=0;while(i<o.length){const d=DIG.find(x=>o.slice(i,i+x.length).toLowerCase()===x);const g=d?o.slice(i,i+d.length):o[i];out.push(g);i+=g.length}return out}
+const wordOf=(l,w)=>w[0]+l.parts.map(p=>p[0]).join('');
+function colored(l,w){return splitOnset(w[0]).map(g=>`<span class="cons">${esc(g)}</span>`).join('')+l.parts.map(([g,k])=>`<span class="${k}">${esc(g)}</span>`).join('')}
+function noteHtml(n){return n?`<div class="note"><p class="${st.acc==='us'?'on':''}">${esc(n.us)}</p><p class="${st.acc==='uk'?'on':''}">${esc(n.uk)}</p></div>`:''}
+function bothIpa(w){const x=D.ipa[w.toLowerCase()]||{};return `<div class="ipa"><span class="${st.acc==='us'?'on':''}">US /${esc(x.us||'')}/</span><span class="${st.acc==='uk'?'on':''}">UK /${esc(x.uk||'')}/</span></div>`}
+let quiz=null;
+function famView(l){
+ const words=l.words;const f=words.find(w=>wordOf(l,w)===st.focus)||words[0];const fw=wordOf(l,f);st.focus=fw;
+ const first=st.view==='lesson';
+ return `<div class="focus"><div class="pic" aria-hidden="true">${f[1]}</div><div>
+  <div class="big">${colored(l,f)}</div>${bothIpa(fw)}<p class="mean">${esc(f[2])}</p>
+  <div class="acts"><button class="main" data-say="${esc(fw)}">Hear</button><button data-slow="${esc(fw)}">Slow</button>${dict?`<button data-mic="Say it" data-target="${esc(fw)}">Say it</button>`:''}${recBtns(fw)}</div>
+  <p class="heard" id="heard"></p></div></div>
+ <div class="rime"><span class="slot"><u></u> + ${l.parts.map(([g,k])=>`<span class="${k}">${esc(g)}</span>`).join('')}</span><span class="sym">/${esc(sym(l.sound))}/</span></div>
+ ${l.tip?`<p class="tip">${esc(l.tip)}</p>`:''}${noteHtml(l.note)}
+ <div class="grid">${words.map(w=>{const x=wordOf(l,w);return `<button class="card" data-pick="${esc(x)}" aria-pressed="${x===fw}"><span class="e" aria-hidden="true">${w[1]}</span><span class="w">${colored(l,w)}</span><span class="p">${esc(ipaOf(x))}</span></button>`}).join('')}</div>
+ ${quizBox(l.id)}`;
+}
+function quizBox(id){
+ if(!quiz||quiz.id!==id)return `<div class="quiz"><h3>Listen and pick</h3><p class="tip">You hear a word — tap the one you heard. ${st.prog[id]!=null?`Best score: ${Math.round(st.prog[id]*100)}%.`:''}</p><button class="main" id="q-start" style="background:var(--ink);color:var(--bg);font-weight:700">Start listening quiz</button></div>`;
+ if(quiz.i>=quiz.n)return `<div class="quiz"><h3>${quiz.score} of ${quiz.n} right</h3><p class="tip">${quiz.score/quiz.n>=.8?'Great — this lesson is done.':'Listen to the words above again, then try once more.'}</p><button id="q-start">Try again</button></div>`;
+ const r=quiz.rounds[quiz.i];
+ return `<div class="quiz"><h3>Round ${quiz.i+1} of ${quiz.n}</h3><div class="row2"><button data-say="${esc(r.ans)}">Hear again</button><button data-slow="${esc(r.ans)}">Slow</button></div>
+  <div class="opts">${r.opts.map(o=>`<button data-ans="${esc(o.w)}" class="${r.got?(o.w===r.ans?'right':o.w===r.got?'wrong':''):''}">${o.e?`<span aria-hidden="true">${o.e}</span> `:''}${esc(o.w)}</button>`).join('')}</div>
+  ${r.got?'<button id="q-next">Next</button>':''}</div>`;
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeQuiz(id){
+ const l=D.lessons.find(x=>x.id===id);let rounds=[];
+ if(l){const all=l.words.map(w=>({w:wordOf(l,w),e:w[1]}));for(let i=0;i<6;i++){const opts=shuffle(all).slice(0,4);rounds.push({ans:opts[Math.floor(Math.random()*opts.length)].w,opts})}}
+ const p=D.pairs.find(x=>x.id===id);
+ if(p){rounds=shuffle(p.pairs).concat(shuffle(p.pairs)).slice(0,8).map(([a,b])=>({ans:Math.random()<.5?a:b,opts:[{w:a},{w:b}]}))}
+ const s=D.stress.find(x=>x.id===id);
+ if(s){rounds=shuffle(s.words).slice(0,6).map(w=>({stress:w,ans:String(pick(w.s)),opts:w.syl.map((y,i)=>({w:String(i),label:y}))}))}
+ quiz={id,i:0,n:rounds.length,score:0,rounds};
+}
+
+/* ---------- pairs, stress, flow ---------- */
+function pairsView(p){
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">${esc(p.title)}</h2>
+ <div class="rime"><span class="sym">/${esc(sym(p.a))}/</span> vs <span class="sym">/${esc(sym(p.b))}/</span></div><p class="tip">${esc(p.tip)}</p>
+ <div class="grid">${p.pairs.map(([a,b])=>`<div class="card" style="border:2px solid var(--line);background:var(--card)"><div class="row2" style="justify-content:center"><button data-say="${esc(a)}" class="w" style="font-size:24px">${esc(a)}</button><button data-say="${esc(b)}" class="w" style="font-size:24px">${esc(b)}</button></div><span class="p">${esc(ipaOf(a))} · ${esc(ipaOf(b))}</span></div>`).join('')}</div>
+ ${pairQuizBox(p.id)}`;
+}
+function pairQuizBox(id){
+ if(!quiz||quiz.id!==id||quiz.i>=quiz.n)return quizBox(id).replace('Listen and pick','Which one do you hear?');
+ const r=quiz.rounds[quiz.i];
+ return `<div class="quiz"><h3>Round ${quiz.i+1} of ${quiz.n}</h3><div class="row2"><button data-say="${esc(r.ans)}">Hear again</button><button data-slow="${esc(r.ans)}">Slow</button></div>
+  <div class="opts">${r.opts.map(o=>`<button data-ans="${esc(o.w)}" class="${r.got?(o.w===r.ans?'right':o.w===r.got?'wrong':''):''}">${esc(o.w)}<br><small style="font-size:16px;font-weight:400">${esc(ipaOf(o.w))}</small></button>`).join('')}</div>${r.got?'<button id="q-next">Next</button>':''}</div>`;
+}
+function stressView(s){
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">${esc(s.title)}</h2><p class="tip">${esc(s.tip)}</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${s.words.map(w=>{const k=pick(w.s);return `<button class="card" data-say="${esc(w.say||w.w)}"><span class="syls">${w.syl.map((y,i)=>`<span class="syl${i===k?' s':''}">${esc(y)}</span>`).join('')}</span><span class="p">${esc(w.m)}</span></button>`}).join('')}</div>
+ ${stressQuizBox(s.id)}`;
+}
+function stressQuizBox(id){
+ if(!quiz||quiz.id!==id||quiz.i>=quiz.n)return quizBox(id).replace('Listen and pick','Find the strong syllable').replace('tap the one you heard','tap its strong syllable');
+ const r=quiz.rounds[quiz.i],w=r.stress,sayw=w.say||w.w;
+ return `<div class="quiz"><h3>Round ${quiz.i+1} of ${quiz.n}: ${esc(w.say||w.w)}</h3><div class="row2"><button data-say="${esc(sayw)}">Hear again</button><button data-slow="${esc(sayw)}">Slow</button></div>
+  <div class="syls" style="margin:14px 0">${r.opts.map(o=>`<button class="syl" data-ans="${o.w}" style="${r.got?(o.w===r.ans?'background:var(--ok);color:#fff':o.w===r.got?'background:var(--short);color:#fff':''):''}">${esc(o.label)}</button>`).join('')}</div>${r.got?'<button id="q-next">Next</button>':''}</div>`;
+}
+function flowMark(m){
+ return m.split(' ').map(tok=>{
+  if(/^[↗↘]$/.test(tok))return `<span class="pitch">${tok}</span>`;
+  return tok.split('_').map(s=>{let c='';if(s[0]==='*'){c='str';s=s.slice(1)}const mm=s.match(/^\((.*)\)(.*)$/);if(mm){c='weak';s=mm[1]+mm[2]}
+   return `<span class="${c}">${esc(s).replace(/\[(.+?)\]/g,'<s class="gone">$1</s>')}</span>`}).join('<span class="lk">‿</span>')}).join(' ');
+}
+function flowView(f){
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">${esc(f.title)}</h2><p class="tip">${esc(f.tip)}</p>
+ <p class="say" style="font-size:15px"><span style="color:var(--short);font-weight:700">bold = strong beat</span> · small grey = weak, quick · <span style="color:var(--long);font-weight:700">‿</span> = link · <s>faded</s> = not said</p>
+ ${f.items.map((it,i)=>`<div class="fitem"><p class="flow">${flowMark(it.m)}</p>${it.say?`<p class="say">Sounds like: <b>${esc(pick(it.say))}</b></p>`:''}${it.note?`<p class="say">${esc(it.note)}</p>`:''}
+  <div class="acts"><button class="main" data-say="${esc(it.t)}">Hear</button><button data-slow="${esc(it.t)}">Slow</button>${dict?`<button data-mic="Say it" data-target="${esc(it.t)}" data-out="h${i}">Say it</button>`:''}${recBtns(it.t)}</div><p class="heard" id="h${i}"></p></div>`).join('')}
+ <div class="quiz"><h3>Practise the flow</h3><p class="tip">Listen at normal speed, then say it with the model: same beats, same links. Repeat until it feels like one smooth piece.</p></div>`;
+}
+
+
+/* ---------- reading ---------- */
+const sentencesOf=t=>t.match(/[^.!?]+[.!?]+/g).map(x=>x.trim());
+function readView(r){
+ const ss=sentencesOf(r.text);
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">${esc(r.title)}</h2><p class="say">${esc(r.lv)} · ${r.text.split(/\s+/).length} words</p>
+ <p class="tip">1. Hear it once. 2. Shadow: the voice says one sentence, then it's your turn to repeat it. 3. Read the whole paragraph yourself and check it.</p>
+ <div class="para" id="para">${ss.map((x,i)=>`<button class="sent" data-sent="${i}">${esc(x)}</button>`).join(' ')}</div>
+ <div class="acts"><button class="main" data-say="${esc(r.text)}">Hear all</button><button data-slow="${esc(r.text)}">Slow</button><button id="shadow-go">Shadow sentence by sentence</button>${dict?`<button data-mic="Read it" data-read="${r.id}">Read it</button>`:''}${recBtns(r.id)}</div>
+ <p class="heard" id="rd-out"></p><div class="para" id="rd-check" style="font-size:20px"></div>`;
+}
+let shad=null;
+function stopShadow(){if(shad){shad.on=false;clearTimeout(shad.t);shad=null;SS&&SS.cancel()}document.querySelectorAll('.sent').forEach(b=>b.classList.remove('now','turn'))}
+function shadowRun(r){
+ const ss=sentencesOf(r.text);shad={on:true,i:0,t:null};const btn=$('shadow-go');if(btn)btn.textContent='Stop shadowing';
+ const step=()=>{if(!shad||!shad.on)return;document.querySelectorAll('.sent').forEach(b=>b.classList.remove('now','turn'));
+  if(shad.i>=ss.length){stopShadow();if($('shadow-go'))$('shadow-go').textContent='Shadow sentence by sentence';$('rd-out').textContent='Done. Now try reading the whole paragraph in one go.';return}
+  const el=document.querySelector(`[data-sent="${shad.i}"]`);el&&el.classList.add('now');$('rd-out').textContent='Listen…';
+  speak(ss[shad.i],false,()=>{if(!shad||!shad.on)return;el&&(el.classList.remove('now'),el.classList.add('turn'));$('rd-out').textContent='Your turn — say it now.';
+   shad.t=setTimeout(()=>{shad.i++;step()},ss[shad.i].split(/\s+/).length*480+1400)})};
+ step();
+}
+function readCheck(r,text){
+ const got=new Set(norm(text));const words=r.text.split(/\s+/);let ok=0;
+ const html=words.map(w=>{const k=norm(w)[0];const hit=!k||got.has(k);if(hit)ok++;return `<span class="${hit?'':'miss'}">${esc(w)}</span>`}).join(' ');
+ $('rd-out').className='heard '+(ok/words.length>=.9?'good':'bad');
+ $('rd-out').textContent=text?`${Math.round(100*ok/words.length)}% of words came through clearly. Red words need practice — tap their sentence to hear it.`:'I didn\'t catch anything — try again, a bit closer to the mic.';
+ $('rd-check').innerHTML=text?html:'';
+ if(text)st.prog[r.id]=Math.max(st.prog[r.id]||0,ok/words.length),save(),renderLevels(),renderChips();
+}
+
+/* ---------- shadowing a YouTube video ---------- */
+const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:null};
+const SUGG=[['TED Talks','TED talk interview'],['BBC Learning English (British)','BBC Learning English 6 Minute English'],['VOA Learning English (American, slow)','VOA Learning English'],['Late-night show interviews','talk show interview full'],['Podcast interviews','podcast interview english']];
+function shadowView(){
+ let trans='';try{trans=st.yt?localStorage.getItem('sbs-tr-'+st.yt)||'':''}catch(e){}
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">Shadow a video</h2>
+ <p class="tip">Shadowing: play a short piece of a real interview, then copy it straight away — same speed, same stress, same melody. Pick speakers with the accent you want (${st.acc==='us'?'American':'British'} is selected).</p>
+ <form id="yt-form" class="row2" style="margin:10px 0"><input id="yt-url" type="url" inputmode="url" placeholder="Paste a YouTube link" value="${st.yt?'https://youtu.be/'+esc(st.yt):''}" style="flex:1 1 260px;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;background:var(--card);color:var(--ink)"><button class="main" style="background:var(--ink);color:var(--bg);font-weight:700">Load video</button></form>
+ <p class="say">Find interviews: ${SUGG.map(([n,q])=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>
+ ${st.yt?`<div class="ytbox"><div id="yt"></div></div>
+ <div class="quiz"><h3 id="echo-state">Echo mode: play a few seconds, pause, you repeat.</h3>
+  <div class="row2" style="align-items:center"><label for="chunk">Piece length</label><input id="chunk" type="range" min="2" max="10" value="${st.chunk||4}" style="width:140px"><b id="chunk-v">${st.chunk||4} s</b></div>
+  <div class="acts" style="margin-top:8px"><button class="main" data-yt="echo">Start echo mode</button><button data-yt="back">Back 5 s</button><button data-yt="again">Replay piece</button><button data-yt="play">Play / pause</button></div>
+  <div class="acts" style="margin-top:8px"><span style="align-self:center">Speed</span>${[.5,.75,1].map(r=>`<button data-rate-yt="${r}">${r}×</button>`).join('')}</div>
+  <div class="acts" style="margin-top:8px"><button data-yt="a">Set loop start</button><button data-yt="b">Set loop end</button><button data-yt="loop" id="loop-btn">Loop off</button></div>
+  <div class="acts" style="margin-top:8px">${recBtns('shadow-'+st.yt)}</div>
+  <p class="say">Tip: record yourself while you shadow, then press Play mine and listen for where your rhythm differs.</p></div>
+ <h3 class="sub">Transcript (optional)</h3><p class="say">On YouTube, open the video's description → Show transcript, copy it and paste it here to read along. It stays on this device.</p>
+ <textarea id="trans" rows="6" style="width:100%;font:inherit;font-size:18px;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--card);color:var(--ink)">${esc(trans)}</textarea>`:'<p class="tip">Paste a link above to start. Short, clear interviews (2–10 minutes) work best.</p>'}`;
+}
+let yp=null,ytA=null,ytB=null,loopOn=false,loopT=null,echo=null;
+function loadYT(id){
+ const make=()=>{yp=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,rel:0,cc_load_policy:1,cc_lang_pref:'en'}})};
+ if(window.YT&&YT.Player){make();return}
+ window.onYouTubeIframeAPIReady=make;
+ if(!document.getElementById('yt-api')){const t=document.createElement('script');t.id='yt-api';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
+}
+function echoStop(msg){if(echo){clearTimeout(echo);echo=null}const e=$('echo-state');if(e)e.textContent=msg||'Echo mode: play a few seconds, pause, you repeat.';const b=document.querySelector('[data-yt="echo"]');if(b)b.textContent='Start echo mode'}
+function echoStep(){if(!yp)return;const c=+($('chunk')?.value||4);const rate=yp.getPlaybackRate?yp.getPlaybackRate():1;
+ yp.playVideo();$('echo-state').textContent='Listen…';
+ echo=setTimeout(()=>{yp.pauseVideo();$('echo-state').textContent='Your turn — repeat it now.';echo=setTimeout(echoStep,c*1000/rate+900)},c*1000/rate)}
+function ytAction(a){
+ if(!yp||!yp.getCurrentTime)return;const t=yp.getCurrentTime(),c=+($('chunk')?.value||4);
+ if(a==='echo'){if(echo){echoStop();yp.pauseVideo()}else{document.querySelector('[data-yt="echo"]').textContent='Stop echo mode';echoStep()}}
+ if(a==='back')yp.seekTo(Math.max(0,t-5),true);
+ if(a==='again'){yp.seekTo(Math.max(0,t-c),true);yp.playVideo()}
+ if(a==='play'){yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo()}
+ if(a==='a'){ytA=t;$('loop-btn').textContent=`Loop ${fmt(ytA)}–${ytB!=null?fmt(ytB):'?'}`}
+ if(a==='b'){ytB=t;$('loop-btn').textContent=`Loop ${ytA!=null?fmt(ytA):'0:00'}–${fmt(ytB)}`}
+ if(a==='loop'){loopOn=!loopOn;clearInterval(loopT);const b=$('loop-btn');
+  if(loopOn&&ytB!=null){const A=ytA||0;yp.seekTo(A,true);yp.playVideo();loopT=setInterval(()=>{if(yp.getCurrentTime()>=ytB)yp.seekTo(A,true)},200);b.classList.add('live');b.textContent='Looping — tap to stop'}
+  else{loopOn=false;b.classList.remove('live');b.textContent=ytB!=null?`Loop ${fmt(ytA||0)}–${fmt(ytB)}`:'Set a start and end first'}}
+}
+const fmt=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+
+/* ---------- placement test ---------- */
+let pl=null;
+function startPlace(){pl={step:'listen',i:0,listen:shuffle(D.placeListen).map(([a,b,lv])=>({a,b,lv,ans:Math.random()<.5?a:b,got:null})),sent:D.placement.map(s=>({...s,score:null,heard:''}))};st.view='place';render()}
+function placeView(){
+ if(pl.step==='listen'){const r=pl.listen[pl.i];
+  return `<h2 style="font-size:clamp(30px,5vw,44px)">Find my level</h2><p class="tip">Part 1 of 2 — Listening. Tap Hear, then choose the word you heard. (${pl.i+1} of ${pl.listen.length})</p>
+  <div class="quiz"><div class="row2"><button class="main" data-say="${esc(r.ans)}" style="background:var(--ink);color:var(--bg);font-weight:700">Hear</button></div>
+  <div class="opts">${[r.a,r.b].map(o=>`<button data-pl="${esc(o)}" class="${r.got?(o===r.ans?'right':o===r.got?'wrong':''):''}">${esc(o)}</button>`).join('')}</div>${r.got?'<button id="pl-next">Next</button>':''}</div>`}
+ if(pl.step==='speak'){
+  return `<h2 style="font-size:clamp(30px,5vw,44px)">Find my level</h2><p class="tip">Part 2 of 2 — Speaking. Hear each sentence, then read it aloud. ${dict?'Tap Read it and speak; the page checks which words came through clearly. Record me lets you hear yourself next to the model.':'This browser can\'t recognise speech, so record yourself, compare with the model and rate honestly how it went.'}</p>
+  ${pl.sent.map((s,i)=>`<div class="fitem"><p class="flow" style="font-size:clamp(22px,3.4vw,28px)">${esc(s.t)}</p><p class="say">Level ${s.level} · ${esc(s.focus)}</p>
+   <div class="acts"><button data-say="${esc(s.t)}">Hear</button><button data-slow="${esc(s.t)}">Slow</button>
+   ${dict?`<button class="main" data-mic="Read it" data-place="${i}">Read it</button>${recBtns(s.t)}`:recBtns(s.t)+['Easy','A bit hard','Hard'].map((r,j)=>`<button data-rate="${i}:${j}" style="${s.score!=null&&Math.round((1-s.score)*2)===j?'background:var(--ink);color:var(--bg)':''}">${r}</button>`).join('')}</div>
+   <p class="heard">${s.heard?`Heard: “${esc(s.heard)}” — `:''}${s.score!=null&&dict?`${Math.round(s.score*100)}% of key words clear`:''}</p></div>`).join('')}
+  <button id="pl-done" class="main" style="background:var(--ink);color:var(--bg);font-weight:700" ${pl.sent.every(s=>s.score!=null)?'':'disabled'}>See my level</button>`}
+ const weak=new Set();pl.listen.forEach(r=>{if(r.got!==r.ans)weak.add(r.lv)});pl.sent.forEach(s=>{if(s.score<.8)weak.add(s.level)});
+ const lv=weak.size?Math.min(...weak):5;
+ return `<h2 style="font-size:clamp(30px,5vw,44px)">Start at Level ${lv}</h2><p class="tip">${esc(D.levels[lv-1].name)}: ${esc(D.levels[lv-1].desc)}</p>
+ <div class="grid">${D.levels.map(l=>`<div class="card" style="border:2px solid var(--line);background:var(--card)"><b>Level ${l.n}</b><span class="${weak.has(l.n)?'bad':'good'}">${weak.has(l.n)?'needs practice':'looks good'}</span></div>`).join('')}</div>
+ <p class="tip" style="color:var(--soft)">A quick guide, not an exam: speech recognition checks whether words come through clearly, not every detail of your accent.</p>
+ <button id="pl-go" class="main" data-lv="${lv}" style="background:var(--ink);color:var(--bg);font-weight:700">Go to Level ${lv}</button>`;
+}
+
+/* ---------- sounds chart ---------- */
+function renderSounds(){
+ const G=[['Vowels',x=>['short','long'].includes(x[1])&&!['ei','ou'].includes(x[0])],['Gliding vowels',x=>x[1]==='diph'||['ei','ou'].includes(x[0])],['Vowel + r',x=>x[1]==='rvow'],['Consonants',x=>x[1]==='cons']];
+ $('sounds').innerHTML=G.map(([t,f])=>`<h3 class="shead">${t}</h3><div class="sgrid">${D.sounds.filter(f).map(s=>`<button class="snd" data-say="${esc(s[2])}"><span class="k ${s[1]}">/${esc(sym(s[0]))}/</span><span class="kw">${esc(s[2])} <span style="color:var(--soft);font-weight:400">${esc(ipaOf(s[2]))}</span></span><span class="t">${esc(s[3])}</span></button>`).join('')}</div>`).join('');
+}
+
+/* ---------- render & events ---------- */
+function render(){
+ ['us','uk'].forEach(a=>$('acc-'+a).setAttribute('aria-pressed',st.acc===a));
+ renderLevels();renderChips();renderSounds();showVoice();
+ let h='';
+ if(st.view==='place'&&pl)h=placeView();
+ else{const ls=lessonsOf(st.level);if(!ls.find(x=>x.id===st.lesson))st.lesson=ls[0].id;const meta=ls.find(x=>x.id===st.lesson);
+  if(meta.type==='fam')h=famView(D.lessons.find(x=>x.id===st.lesson));
+  if(meta.type==='pairs')h=pairsView(D.pairs.find(x=>x.id===st.lesson));
+  if(meta.type==='stress')h=stressView(D.stress.find(x=>x.id===st.lesson));
+  if(meta.type==='flow')h=flowView(D.flow.find(x=>x.id===st.lesson));
+  if(meta.type==='read')h=readView(READ.find(x=>x.id===st.lesson));
+  if(meta.type==='shadow')h=shadowView();}
+ stopShadow();echoStop();clearInterval(loopT);loopOn=false;
+ $('view').innerHTML=h;save();
+ if(st.view!=='place'&&st.lesson==='shadow'&&st.yt)loadYT(st.yt);
+}
+function answer(v){const r=quiz.rounds[quiz.i];if(r.got)return;r.got=v;if(v===r.ans)quiz.score++;
+ if(quiz.i===quiz.n-1){} render()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='acc-us'||b.id==='acc-uk'){st.acc=b.id.slice(4);render();return}
+ if(d.rec){recToggle(b,d.rec);return}
+ if(d.sent!=null){const r=READ.find(x=>x.id===st.lesson);if(r){stopShadow();speak(sentencesOf(r.text)[+d.sent])}return}
+ if(b.id==='shadow-go'){const r=READ.find(x=>x.id===st.lesson);if(shad){stopShadow();b.textContent='Shadow sentence by sentence';$('rd-out').textContent=''}else if(r)shadowRun(r);return}
+ if(d.yt){ytAction(d.yt);return}
+ if(d.rateYt&&yp){yp.setPlaybackRate(+d.rateYt);return}
+ if(d.mine){playMine(d.mine);return}
+ if(d.cmp){const k=d.cmp;speak(k,false,()=>setTimeout(()=>playMine(k),350));return}
+ if(d.mic){const target=d.target||(pl&&d.place!=null?pl.sent[+d.place].t:'');const out=d.out?$(d.out):$('heard');
+  listen(b,(text,err)=>{
+   if(d.read){readCheck(READ.find(x=>x.id===d.read),text);return}
+   if(d.place!=null){const s=pl.sent[+d.place];const got=norm(text);s.heard=text;s.score=s.keys.filter(k=>got.includes(k)).length/s.keys.length;render();return}
+   const want=norm(target),got=norm(text);const ok=want.every(w=>got.includes(w));
+   if(out){out.className='heard '+(ok?'good':'bad');out.textContent=err?'Microphone not allowed — check your browser settings.':text?`Heard: “${text}” — ${ok?'clear!':'not quite, listen and try again.'}`:'I didn\'t catch anything — try again.'}
+  },!!d.read);refreshMic();return}
+ if(d.say!=null){speak(d.say,false);}
+ if(d.slow!=null){speak(d.slow,true);return}
+ if(d.lv&&b.id!=='pl-go'){st.level=+d.lv;st.view='lesson';quiz=null;st.focus=null;render();return}
+ if(d.ls){st.lesson=d.ls;quiz=null;st.focus=null;render();return}
+ if(d.pick){st.focus=d.pick;speak(d.pick,false);render();return}
+ if(b.id==='q-start'){makeQuiz(st.lesson);render();const r=quiz.rounds[0];speak(r.stress?(r.stress.say||r.stress.w):r.ans);return}
+ if(d.ans!=null&&quiz){answer(d.ans);return}
+ if(b.id==='q-next'){quiz.i++;if(quiz.i>=quiz.n){st.prog[st.lesson]=Math.max(st.prog[st.lesson]||0,quiz.score/quiz.n)}render();if(quiz.i<quiz.n){const r=quiz.rounds[quiz.i];speak(r.stress?(r.stress.say||r.stress.w):r.ans)}return}
+ if(b.id==='go-place'){startPlace();return}
+ if(d.pl){const r=pl.listen[pl.i];if(!r.got){r.got=d.pl;render()}return}
+ if(b.id==='pl-next'){pl.i++;if(pl.i>=pl.listen.length)pl.step='speak';render();if(pl.step==='listen')speak(pl.listen[pl.i].ans);return}
+ if(d.rate){const [i,j]=d.rate.split(':').map(Number);pl.sent[i].score=[1,.5,0][j];render();return}
+ if(b.id==='pl-done'){pl.step='result';render();return}
+ if(b.id==='pl-go'){st.start=+d.lv;st.level=+d.lv;st.view='lesson';quiz=null;render();window.scrollTo({top:0})}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='yt-form'){e.preventDefault();const id=ytId($('yt-url').value);if(!id){$('yt-url').setCustomValidity('That doesn\'t look like a YouTube link');$('yt-url').reportValidity();return}$('yt-url').setCustomValidity('');st.yt=id;yp=null;ytA=ytB=null;loopOn=false;clearInterval(loopT);render()}});
+document.addEventListener('input',e=>{if(e.target.id==='chunk'){st.chunk=+e.target.value;$('chunk-v').textContent=st.chunk+' s'}if(e.target.id==='trans'&&st.yt){try{localStorage.setItem('sbs-tr-'+st.yt,e.target.value)}catch(x){}}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=[...document.querySelectorAll('#chips button')];const i=c.findIndex(x=>x.getAttribute('aria-pressed')==='true');const n=c[i+(e.key==='ArrowRight'?1:-1)];if(n&&!e.target.closest('input,textarea')){n.click();n.focus()}}});
+st.view='lesson';render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
