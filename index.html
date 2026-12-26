@@ -220,10 +220,10 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 
 /* MEDIA PLAN */
 .media{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:56px;background:var(--board);color:var(--board-ink);border-radius:22px;overflow:hidden}
-.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(220px,1.15fr) minmax(200px,1fr);gap:8px;padding:8px;min-height:520px}
-.collage figure{margin:0;position:relative;overflow:hidden;border-radius:16px;background:#0b1020}
-.collage figure:first-child{grid-column:1/-1}
-.collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px;padding:8px;align-self:center}
+.collage figure{margin:0;position:relative;overflow:hidden;border-radius:16px;background:#0b1020;aspect-ratio:4/3}
+.collage figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .collage figure:hover img{transform:scale(1.04)}
 .collage figcaption{position:absolute;left:10px;bottom:10px;background:#0b1020cc;backdrop-filter:blur(6px);color:#fff;font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.02em}
 .media-body{padding:32px 32px 32px 4px;display:grid;gap:18px;align-content:start}
@@ -266,7 +266,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 .event{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.84rem;color:var(--muted);display:grid;gap:4px}
 .event b{color:var(--ink);font-size:.92rem}
 .event em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--red)}
-@media (max-width:960px){.media{grid-template-columns:1fr}.media-body{padding:0 22px 26px}.collage{min-height:0;grid-template-rows:240px 200px}.ladder{grid-template-columns:repeat(2,1fr)}.events{grid-template-columns:1fr}}
+@media (max-width:960px){.media{grid-template-columns:1fr}.media-body{padding:0 22px 26px}.collage{grid-template-rows:auto auto}.ladder{grid-template-columns:repeat(2,1fr)}.events{grid-template-columns:1fr}}
 @media (max-width:960px){
   .hero,.case,.cols{grid-template-columns:1fr}
   .hero-photo{justify-self:center;margin-bottom:24px}
@@ -310,19 +310,19 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 .imet div.cpe{background:color-mix(in srgb,var(--red) 22%,transparent)}
 .imet div.cpe b{color:#ffd1d3}
 .icard.lead{grid-column:1/-1;grid-template-columns:1.4fr 1fr;grid-template-rows:none}
-.icard.lead img{aspect-ratio:auto;height:100%;min-height:260px}
+.icard.lead figure{position:relative;min-height:260px}.icard.lead img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .icard.lead.flip{grid-template-columns:1fr 1.4fr}.icard.lead.flip figure{order:2}
 /* REVEAL */
 @media (prefers-reduced-motion:no-preference){
   .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
 }
-@media (max-width:960px){.itotal{grid-template-columns:repeat(2,1fr)}.icards{grid-template-columns:1fr}.icard.lead,.icard.lead.flip{grid-template-columns:1fr}.icard.lead.flip figure{order:0}.icard.lead img{min-height:0;aspect-ratio:2.7/1}.feature{grid-template-columns:1fr}.feature .go{display:none}}
+@media (max-width:960px){.itotal{grid-template-columns:repeat(2,1fr)}.icards{grid-template-columns:1fr}.icard.lead,.icard.lead.flip{grid-template-columns:1fr}.icard.lead.flip figure{order:0}.icard.lead figure{min-height:0}.icard.lead img{position:static;height:auto;aspect-ratio:2.7/1}.feature{grid-template-columns:1fr}.feature .go{display:none}}
 @media (max-width:480px){.imet{grid-template-columns:repeat(3,1fr)}}
 
 /* TOURISM MALAYSIA CASE */
 .tmart{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px;min-width:0}
-.tmart img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.tmart img{width:100%;height:auto;object-fit:cover;border-radius:14px}
 .tmart img:first-child{grid-column:1/-1;aspect-ratio:1080/602}
 .tmart img:not(:first-child){aspect-ratio:4/3}
 .vs{display:grid;gap:8px}.vs{grid-template-columns:repeat(6,1fr)}.vs div{grid-column:span 2}.vs div:nth-child(n+4){grid-column:span 3}
