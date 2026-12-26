@@ -319,6 +319,17 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 }
 @media (max-width:960px){.itotal{grid-template-columns:repeat(2,1fr)}.icards{grid-template-columns:1fr}.icard.lead,.icard.lead.flip{grid-template-columns:1fr}.icard.lead.flip figure{order:0}.icard.lead img{min-height:0;aspect-ratio:2.7/1}.feature{grid-template-columns:1fr}.feature .go{display:none}}
 @media (max-width:480px){.imet{grid-template-columns:repeat(3,1fr)}}
+
+/* TOURISM MALAYSIA CASE */
+.tmart{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px;min-width:0}
+.tmart img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.tmart img:first-child{grid-column:1/-1;aspect-ratio:1080/602}
+.tmart img:not(:first-child){aspect-ratio:4/3}
+.vs{display:grid;gap:8px}.vs{grid-template-columns:repeat(6,1fr)}.vs div{grid-column:span 2}.vs div:nth-child(n+4){grid-column:span 3}
+@media (max-width:700px){.vs{grid-template-columns:1fr 1fr}.vs div,.vs div:nth-child(n+4){grid-column:auto}.vs div:last-child:nth-child(odd){grid-column:1/-1}}
+.vs div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px;font-size:.82rem;color:var(--muted)}
+.vs b{font-family:var(--display);font-size:1.7rem;color:var(--ink);line-height:1}
+.vs em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--red);letter-spacing:.04em}
 </style>
 
 <nav class="nav" aria-label="Sections">
@@ -530,6 +541,26 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
           <h3>Flymya inside KBZPay</h3>
           <p>I launched Flymya as a mini app inside KBZPay, a wallet with 19M users, so people could book travel where they already pay. Influencer stories on Facebook and TikTok showed how fast a last-minute trip could be booked in the app.</p>
           <div class="kpis"><div class="kpi"><b>9.8M</b>reach</div><div class="kpi"><b>625K</b>engagements</div><div class="kpi"><b>+22%</b>bookings</div><div class="kpi"><b>+15%</b>session time</div></div>
+        </div>
+      </article>
+      <article class="rv case" id="tourism-malaysia">
+        <div class="tmart">
+          <img src="img/tourism-malaysia/key-visual.jpg" alt="Tourism Malaysia × Flymya campaign key visual: a traveller with the Flymya app and the Malaysia mascots">
+          <img src="img/tourism-malaysia/roadshow-myanmar-plaza.jpg" alt="Tourism Malaysia × Flymya roadshow booth at Myanmar Plaza, Yangon" loading="lazy">
+          <img src="img/tourism-malaysia/roadshow-times-city.jpg" alt="Tourism Malaysia × Flymya outdoor roadshow at Times City, Yangon" loading="lazy">
+        </div>
+        <div class="case-body">
+          <span class="label">Destination partnership · Integrated campaign · Jul – Nov 2026</span>
+          <h3>Tourism Malaysia × Flymya</h3>
+          <p>My team ran a full-funnel campaign to turn Malaysia inspiration into bookings: creator content with travel couple Our Travel Diaries, paid social, SMS and push to past regional travellers, on-site placements, a lucky draw and five roadshows across Yangon.</p>
+          <div class="vs">
+            <div><b>4.0M</b>video views<em>10× the 400K target</em></div>
+            <div><b>3.2M</b>people reached<em>3.2× the 1M target</em></div>
+            <div><b>631</b>travellers to Malaysia<em>105% of the 600 target</em></div>
+            <div><b>+47%</b>Malaysia tickets vs 2025<em>while all international fell 11%</em></div>
+            <div><b>256</b>roadshow leads<em>5 venues, as proposed</em></div>
+          </div>
+          <p>What we learned: the creator’s Kuala Lumpur video alone beat the full views target, and weekly Malaysia tickets more than tripled in the two weeks after it went live. Most travellers booked at normal fares without a code, so the next phase brings one code shown at search and checkout, tracking codes for each creator, and a push for the direct Yangon–Penang route.</p>
         </div>
       </article>
       <article class="rv case">

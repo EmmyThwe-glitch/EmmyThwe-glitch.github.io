@@ -310,6 +310,16 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 .phase ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem;display:grid;gap:6px}
 .gap{margin-top:22px;background:var(--sky-soft);border-radius:14px;padding:16px 18px;font-size:.93rem;color:var(--ink);max-width:none}
 @media (max-width:960px){.snaps,.plan{grid-template-columns:1fr}.shifts li{grid-template-columns:1fr;gap:6px}}
+
+.tmart{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.tmart img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.tmart img:first-child{grid-column:1/-1;aspect-ratio:1080/602}
+.tmart img:not(:first-child){aspect-ratio:4/3}
+.vs{display:grid;gap:8px}.vs{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.vs{grid-template-columns:1fr 1fr}.vs div,.vs div:nth-child(n+4){grid-column:auto}.vs div:last-child:nth-child(odd){grid-column:1/-1}}
+.vs div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px;font-size:.82rem;color:var(--muted)}
+.vs b{font-family:var(--display);font-size:1.7rem;color:var(--ink);line-height:1}
+.vs em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--red);letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -381,6 +391,25 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
       <article class="snap"><img src="../img/flymya-airlines-2026.jpg" alt="Airlines available on Flymya"><div><span class="label">Vertical expansion</span><h3>International flights</h3><p>Repositioned the brand for outbound travel, matched offers to routes and airlines, and built a recovery plan for international demand. Hotels grew 37 → 302 a month, insurance 5 → 58.</p></div></article>
       <article class="snap"><img src="../img/post-flights.jpg" alt="Flymya flight deals campaign"><div><span class="label">Pricing &amp; partners</span><h3>Share and margin, route by route</h3><p>Competitor price checks by airline and route set our service fees and offers. Co-marketing with Singapore Airlines and Tourism Malaysia brought partner-funded demand.</p></div></article>
     </div>
+    <article class="case" style="margin-top:18px">
+      <div class="tmart">
+        <img src="../img/tourism-malaysia/key-visual.jpg" alt="Tourism Malaysia × Flymya campaign key visual">
+        <img src="../img/tourism-malaysia/roadshow-myanmar-plaza.jpg" alt="Roadshow booth at Myanmar Plaza, Yangon" loading="lazy">
+        <img src="../img/tourism-malaysia/roadshow-times-city.jpg" alt="Outdoor roadshow at Times City, Yangon" loading="lazy">
+      </div>
+      <div class="case-body">
+        <span class="label">Destination partnership · Jul – Nov 2026</span>
+        <h3>Tourism Malaysia × Flymya: from inspiration to tickets</h3>
+        <p>A full-funnel campaign with a national tourism board: creator content, paid social, CRM, on-site placements, a lucky draw and five roadshows, all reported against the original proposal and by route.</p>
+        <div class="vs">
+          <div><b>631</b>travellers to Malaysia<em>105% of target</em></div>
+          <div><b>+47%</b>Malaysia tickets vs 2025<em>international −11%</em></div>
+          <div><b>4.0M</b>video views<em>10× target</em></div>
+          <div><b>96%</b>of direct demand on Yangon–Kuala Lumpur<em>Penang is the next corridor</em></div>
+        </div>
+        <p>The route data shaped the next phase: put the Yangon–Penang direct flight first, and track every touchpoint through to bookings and revenue rather than through promo codes alone.</p>
+      </div>
+    </article>
   </div>
 </section>
 
