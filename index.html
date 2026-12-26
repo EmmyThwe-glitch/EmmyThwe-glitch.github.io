@@ -278,6 +278,47 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
   .compare{aspect-ratio:16/9}
 }
 @media (max-width:520px){.stats,.mix{grid-template-columns:1fr} .wall{grid-template-columns:1fr} .tile.sq,.tile.tall{grid-column:span 1} .tile.tall{grid-row:auto} .tile.tall img{aspect-ratio:1/2;flex:none} .findings{grid-template-columns:1fr} .why-row{grid-template-columns:1fr 3ch}.why-row i{grid-column:1/-1;grid-row:2}}
+
+/* FEATURE BAND */
+.feature{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:28px;padding:22px 26px;border-radius:20px;background:var(--board);color:var(--board-ink);text-decoration:none;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s ease}
+.feature::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:28px solid #ffffff0d}
+.feature:hover{transform:translateY(-3px)}
+.feature .label{color:var(--board-amber)}
+.feature h3{color:#fff;font-size:1.5rem;margin:6px 0 4px}
+.feature p{color:#c9d0e0;font-size:.95rem}
+.feature .go{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--red);position:relative;z-index:1}
+/* INFLUENCER MARKETPLACE */
+.infl{background:var(--board);color:var(--board-ink)}
+.infl h2{color:#fff}
+.infl .sec-head p{color:#c9d0e0}
+.itotal{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2c3559;border:1px solid #2c3559;border-radius:18px;overflow:hidden;margin-bottom:28px}
+.itotal div{background:var(--board-2);padding:18px 20px;display:grid;gap:4px}
+.itotal strong{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4.4vw,3.2rem);line-height:.9;color:var(--board-amber)}
+.itotal span{font-size:.85rem;color:var(--board-muted)}
+.icards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.icard{background:var(--board-2);border:1px solid #2c3559;border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.icard figure{margin:0;overflow:hidden;background:#0b1020}
+.icard img{width:100%;aspect-ratio:2.7/1;object-fit:cover;transition:transform .6s ease}
+.icard:hover img{transform:scale(1.04)}
+.icard .ib{padding:18px 20px 20px;display:grid;gap:12px;align-content:start}
+.icard h3{color:#fff;font-size:1.3rem}
+.icard .ib > span{font-size:.88rem;color:var(--board-muted)}
+.imet{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.imet div{background:#ffffff0a;border-radius:10px;padding:8px 10px;display:grid;gap:2px;min-width:0}
+.imet b{font-family:var(--display);font-size:1.35rem;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.imet i{font-style:normal;font-size:.68rem;color:var(--board-muted);text-transform:uppercase;letter-spacing:.06em}
+.imet div.cpe{background:color-mix(in srgb,var(--red) 22%,transparent)}
+.imet div.cpe b{color:#ffd1d3}
+.icard.lead{grid-column:1/-1;grid-template-columns:1.4fr 1fr;grid-template-rows:none}
+.icard.lead img{aspect-ratio:auto;height:100%;min-height:260px}
+.icard.lead.flip{grid-template-columns:1fr 1.4fr}.icard.lead.flip figure{order:2}
+/* REVEAL */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+}
+@media (max-width:960px){.itotal{grid-template-columns:repeat(2,1fr)}.icards{grid-template-columns:1fr}.icard.lead,.icard.lead.flip{grid-template-columns:1fr}.icard.lead.flip figure{order:0}.icard.lead img{min-height:0;aspect-ratio:2.7/1}.feature{grid-template-columns:1fr}.feature .go{display:none}}
+@media (max-width:480px){.imet{grid-template-columns:repeat(3,1fr)}}
 </style>
 
 <nav class="nav" aria-label="Sections">
@@ -288,7 +329,9 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
       <li><a class="l" href="#brand">Brand</a></li>
       <li><a class="l" href="#content">Content</a></li>
       <li><a class="l" href="#cases">Case studies</a></li>
+      <li><a class="l" href="#influencers">Influencers</a></li>
       <li><a class="l" href="#body-of-work">Body of work</a></li>
+      <li><a class="l" href="airlines-travel/">Airlines &amp; Travel</a></li>
       <li><a class="l" href="#cv">CV</a></li>
       <li><a class="l cta" href="#contact">Contact</a></li>
     </ul>
@@ -332,11 +375,15 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
   <div class="wrap">
     <div class="sec-head"><span class="label red">Flymya · Jan 2024 – present</span><h2>Results at a glance</h2></div>
     <div class="stats">
-      <div class="stat"><strong>3.6×</strong><span>monthly international flight bookings (2,649 → 9,638)</span></div>
-      <div class="stat"><strong>85M</strong><span>Facebook reach, up from 5M in two years</span></div>
-      <div class="stat"><strong>21,404</strong><span>new first-purchase customers in 2024 (+20% YoY)</span></div>
-      <div class="stat"><strong>3 → 13</strong><span>marketing team built and led</span></div>
+      <div class="rv stat"><strong>3.6×</strong><span>monthly international flight bookings (2,649 → 9,638)</span></div>
+      <div class="rv stat"><strong>85M</strong><span>Facebook reach, up from 5M in two years</span></div>
+      <div class="rv stat"><strong>21,404</strong><span>new first-purchase customers in 2024 (+20% YoY)</span></div>
+      <div class="rv stat"><strong>3 → 13</strong><span>marketing team built and led</span></div>
     </div>
+    <a class="feature" href="airlines-travel/">
+      <div><span class="label">New · For airline, travel &amp; payments roles</span><h3>Airlines, travel &amp; payments: a merchant’s-eye view</h3><p>How my Flymya work maps to commercial strategy roles, plus my point of view on five shifts in travel payments.</p></div>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
@@ -476,7 +523,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
   <div class="wrap">
     <div class="sec-head"><span class="label red">Case studies</span><h2>Selected campaigns</h2></div>
     <div class="cases">
-      <article class="case">
+      <article class="rv case">
         <img class="case-art" src="img/post-kbzpay.jpg" alt="Flymya social post launching the Flymya mini app inside KBZPay">
         <div class="case-body">
           <span class="label">Partnership · Acquisition</span>
@@ -485,7 +532,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
           <div class="kpis"><div class="kpi"><b>9.8M</b>reach</div><div class="kpi"><b>625K</b>engagements</div><div class="kpi"><b>+22%</b>bookings</div><div class="kpi"><b>+15%</b>session time</div></div>
         </div>
       </article>
-      <article class="case">
+      <article class="rv case">
         <img class="case-art" src="img/post-loyalty-coupon.jpg" alt="Flymya Loyalty Coupon social post">
         <div class="case-body">
           <span class="label">Retention · Launched 20 July 2024</span>
@@ -501,7 +548,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
             </tbody></table></div>
         </div>
       </article>
-      <article class="case">
+      <article class="rv case">
         <div class="diag" aria-label="Campaign approach">
           <span class="label" style="color:#8f9bb8">Lapsed Platinum members, July 2026</span>
           <div class="big">~35%</div>
@@ -524,7 +571,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
           <p>The headline finding: price was rarely the reason. Most lapsed members simply had no trip planned, or booked elsewhere out of habit or convenience. So the fixes focused on making membership visible and checkout easier rather than on deeper discounts, plus regular personal contact with lapsed members.</p>
         </div>
       </article>
-      <article class="case">
+      <article class="rv case">
         <img class="case-art" src="img/post-trailrun.jpg" alt="Flymya social post for the Taunggyi Trail Run">
         <div class="case-body">
           <span class="label">Sponsorship · Partnerships · 2026 – 2027</span>
@@ -540,12 +587,31 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
         </div>
       </article>
     </div>
-    
-    <div class="sec-head" style="margin:64px 0 0"><span class="label red">Earlier career · influencer marketing</span></div>
-    <div class="early">
-      <figure class="tile"><img src="img/kfc.jpg" alt="KFC Myanmar Facebook page"><figcaption><b>KFC Myanmar</b>8 campaigns over 18 months; the Mandala campaign reached 1.4M with 543K engagements at $0.007 per engagement</figcaption></figure>
-      <figure class="tile"><img src="img/genxt.jpg" alt="GenXT Facebook page"><figcaption><b>GenXT iPhone X launch</b>7 creators, 21 posts and live launch-event coverage; 5.1M reach</figcaption></figure>
-      <figure class="tile"><img src="img/phs.jpg" alt="Pun Hlaing Hospitals Facebook page"><figcaption><b>Pun Hlaing Siloam Hospitals</b>Healthcare education through 2 creators; 662K reach, 6.3K shares</figcaption></figure>
+  </div>
+</section>
+
+<section class="infl" id="influencers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label" style="color:var(--board-amber)">Earlier career · Piyawasa influencer marketplace · 2017 – 2019</span>
+      <h2>Creator campaigns that paid their way</h2>
+      <p>Before Flymya, I built one of Myanmar’s first influencer marketplaces, with 800+ creators. I matched creators to brands, planned the content and reported every campaign on cost per engagement (CPE). Eight of those campaigns:</p>
+    </div>
+    <div class="itotal rv">
+      <div><strong>10.5M</strong><span>combined reach</span></div>
+      <div><strong>962K</strong><span>engagements</span></div>
+      <div><strong>67</strong><span>creator posts</span></div>
+      <div><strong>$0.007</strong><span>lowest cost per engagement</span></div>
+    </div>
+    <div class="icards">
+      <article class="icard rv lead"><figure><img src="img/influencer/genxt-iphonex.jpg" alt="Creator content from the GenXT iPhone launch campaign" loading="lazy"></figure><div class="ib"><h3>GenXT iPhone launch</h3><span>Live launch-event coverage and creator posts for Apple’s authorized distributor</span><div class="imet"><div><b>7</b><i>Creators</i></div><div><b>21</b><i>Posts</i></div><div><b>5.1M</b><i>Reach</i></div><div><b>115.5K</b><i>Engaged</i></div><div class="cpe"><b>$0.06</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv lead flip"><figure><img src="img/influencer/kfc-malaaa.jpg" alt="Creator content from the KFC Malaaa Chicken campaign" loading="lazy"></figure><div class="ib"><h3>KFC Malaaa Chicken</h3><span>Product launch with food and lifestyle creators</span><div class="imet"><div><b>8</b><i>Creators</i></div><div><b>9</b><i>Posts</i></div><div><b>1.4M</b><i>Reach</i></div><div><b>543K</b><i>Engaged</i></div><div class="cpe"><b>$0.007</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/kfc-thadingyut.jpg" alt="Creator content from the KFC Thadingyut campaign" loading="lazy"></figure><div class="ib"><h3>KFC Thadingyut</h3><span>Festival campaign with four creators</span><div class="imet"><div><b>4</b><i>Creators</i></div><div><b>4</b><i>Posts</i></div><div><b>1.6M</b><i>Reach</i></div><div><b>21.5K</b><i>Engaged</i></div><div class="cpe"><b>$0.07</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/pun-hlaing.jpg" alt="Creator content from the Pun Hlaing Siloam Hospitals campaign" loading="lazy"></figure><div class="ib"><h3>Pun Hlaing Siloam Hospitals</h3><span>Healthcare education told through creators’ own stories</span><div class="imet"><div><b>2</b><i>Creators</i></div><div><b>6</b><i>Posts</i></div><div><b>662K</b><i>Reach</i></div><div><b>158K</b><i>Engaged</i></div><div class="cpe"><b>$0.007</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/wall-street.jpg" alt="Creator content from the Wall Street English campaign" loading="lazy"></figure><div class="ib"><h3>Wall Street English</h3><span>Learning journeys filmed in the centers</span><div class="imet"><div><b>1</b><i>Creators</i></div><div><b>2</b><i>Posts</i></div><div><b>783K</b><i>Reach</i></div><div><b>14.3K</b><i>Engaged</i></div><div class="cpe"><b>$0.069</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/max-plus.jpg" alt="Creator content from the Max+ campaign" loading="lazy"></figure><div class="ib"><h3>Max+</h3><span>Group content with music and dance creators</span><div class="imet"><div><b>3</b><i>Creators</i></div><div><b>21</b><i>Posts</i></div><div><b>566K</b><i>Reach</i></div><div><b>19K</b><i>Engaged</i></div><div class="cpe"><b>$0.29</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/plus-nine-five.jpg" alt="Creator content from the Plus Nine Five campaign" loading="lazy"></figure><div class="ib"><h3>Plus Nine Five</h3><span>Styled lookbook content with one creator</span><div class="imet"><div><b>1</b><i>Creators</i></div><div><b>1</b><i>Posts</i></div><div><b>326K</b><i>Reach</i></div><div><b>39K</b><i>Engaged</i></div><div class="cpe"><b>$0.05</b><i>CPE</i></div></div></div></article>
+      <article class="icard rv"><figure><img src="img/influencer/deliverink.jpg" alt="Creator content from the DeliverInk campaign" loading="lazy"></figure><div class="ib"><h3>DeliverInk</h3><span>Story-led video series showing the service in use</span><div class="imet"><div><b>1</b><i>Creators</i></div><div><b>3</b><i>Posts</i></div><div><b>81K</b><i>Reach</i></div><div><b>52.1K</b><i>Engaged</i></div><div class="cpe"><b>$0.009</b><i>CPE</i></div></div></div></article>
     </div>
   </div>
 </section>
@@ -558,20 +624,20 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
       <p>Highlights from three years of projects my team and I ran at Flymya, from launches and partnerships to retail openings and product work.</p>
     </div>
     <div class="years">
-      <div class="year"><span class="tag">2024 – 2025</span><h3>Build the engine</h3>
+      <div class="rv year"><span class="tag">2024 – 2025</span><h3>Build the engine</h3>
         <ul><li>Launched the Flymya Loyalty Program (July 2024)</li><li>Grab partnership, plus referral trials with uab Bank and Ninja Van kiosks</li><li>Branded 100 tuk-tuks in Mandalay and planned the 2024–25 roadshows</li><li>Rebuilt the social content calendar and Experience Myanmar channel</li><li>Insurance partnership with XtraSure; Facebook page verification</li></ul></div>
-      <div class="year"><span class="tag">2025 – 2026</span><h3>Scale partnerships</h3>
+      <div class="rv year"><span class="tag">2025 – 2026</span><h3>Scale partnerships</h3>
         <ul><li>Flymya mini app inside KBZPay with a unified payment flow</li><li>Referral programs with AYA Pay, CTZPay, Wave care centers and hotel partners</li><li>Opened the Junction City retail shop; expanded the outdoor ad network</li><li>Programmatic ads, KOL campaigns and the "Where Will You Fly Next?" challenge</li><li>International market partnerships; started the marketing internship program</li></ul></div>
-      <div class="year"><span class="tag">2026 – 2027</span><h3>Deepen loyalty and product</h3>
+      <div class="rv year"><span class="tag">2026 – 2027</span><h3>Deepen loyalty and product</h3>
         <ul><li>Launched the new flight booking flow and app relaunch</li><li>Tourism Malaysia × Flymya campaign; International Flights recovery plan</li><li>Flymya Circle, City Rewards and student benefit programs</li><li>Platinum member reactivation and lifecycle email and SMS</li><li>Taunggyi retail opening; trail run sponsorship and pop-ups</li></ul></div>
     </div>
     <div class="themes">
-      <div class="theme"><h4>Retention &amp; lifecycle</h4><div class="chips"><span class="chip">Unpopular-route promotions</span><span class="chip">Festival campaigns</span><span class="chip">Loyalty program + upgrade</span><span class="chip">Platinum reactivation</span><span class="chip">Sign-up activation</span><span class="chip">Email &amp; SMS</span><span class="chip">Push notifications</span><span class="chip">Weekly countdown deals</span></div></div>
-      <div class="theme"><h4>Partnerships &amp; wallets</h4><div class="chips"><span class="chip">KBZPay mini app</span><span class="chip">AYA Pay</span><span class="chip">CTZPay</span><span class="chip">Wave</span><span class="chip">uab Bank</span><span class="chip">Grab</span><span class="chip">Ninja Van</span><span class="chip">XtraSure</span><span class="chip">Tourism Malaysia</span><span class="chip">Hotel referrals</span></div></div>
-      <div class="theme"><h4>Brand &amp; offline</h4><div class="chips"><span class="chip">OOH network</span><span class="chip">Mandalay tuk-tuks</span><span class="chip">Roadshows &amp; pop-ups</span><span class="chip">Retail shops</span><span class="chip">Trail run sponsorship</span><span class="chip">Merchandise rewards</span><span class="chip">3 trail-race sponsorships</span></div></div>
-      <div class="theme"><h4>Content &amp; social</h4><div class="chips"><span class="chip">Daily content pillars</span><span class="chip">TikTok channel</span><span class="chip">Content calendars</span><span class="chip">KOL &amp; barter campaigns</span><span class="chip">SEO brand articles</span><span class="chip">Travel articles</span><span class="chip">Social benchmarks</span></div></div>
-      <div class="theme"><h4>Product &amp; data</h4><div class="chips"><span class="chip">New booking flow</span><span class="chip">App performance analysis</span><span class="chip">AI booking chat</span><span class="chip">Partner pricing &amp; promo tools</span><span class="chip">Funnels &amp; dashboards</span><span class="chip">Programmatic ads</span></div></div>
-      <div class="theme"><h4>Team</h4><div class="chips"><span class="chip">Team of 3 → 13</span><span class="chip">OKRs</span><span class="chip">Training plan</span><span class="chip">Internship program</span><span class="chip">Weekly campaign reviews</span></div></div>
+      <div class="rv theme"><h4>Retention &amp; lifecycle</h4><div class="chips"><span class="chip">Unpopular-route promotions</span><span class="chip">Festival campaigns</span><span class="chip">Loyalty program + upgrade</span><span class="chip">Platinum reactivation</span><span class="chip">Sign-up activation</span><span class="chip">Email &amp; SMS</span><span class="chip">Push notifications</span><span class="chip">Weekly countdown deals</span></div></div>
+      <div class="rv theme"><h4>Partnerships &amp; wallets</h4><div class="chips"><span class="chip">KBZPay mini app</span><span class="chip">AYA Pay</span><span class="chip">CTZPay</span><span class="chip">Wave</span><span class="chip">uab Bank</span><span class="chip">Grab</span><span class="chip">Ninja Van</span><span class="chip">XtraSure</span><span class="chip">Tourism Malaysia</span><span class="chip">Hotel referrals</span></div></div>
+      <div class="rv theme"><h4>Brand &amp; offline</h4><div class="chips"><span class="chip">OOH network</span><span class="chip">Mandalay tuk-tuks</span><span class="chip">Roadshows &amp; pop-ups</span><span class="chip">Retail shops</span><span class="chip">Trail run sponsorship</span><span class="chip">Merchandise rewards</span><span class="chip">3 trail-race sponsorships</span></div></div>
+      <div class="rv theme"><h4>Content &amp; social</h4><div class="chips"><span class="chip">Daily content pillars</span><span class="chip">TikTok channel</span><span class="chip">Content calendars</span><span class="chip">KOL &amp; barter campaigns</span><span class="chip">SEO brand articles</span><span class="chip">Travel articles</span><span class="chip">Social benchmarks</span></div></div>
+      <div class="rv theme"><h4>Product &amp; data</h4><div class="chips"><span class="chip">New booking flow</span><span class="chip">App performance analysis</span><span class="chip">AI booking chat</span><span class="chip">Partner pricing &amp; promo tools</span><span class="chip">Funnels &amp; dashboards</span><span class="chip">Programmatic ads</span></div></div>
+      <div class="rv theme"><h4>Team</h4><div class="chips"><span class="chip">Team of 3 → 13</span><span class="chip">OKRs</span><span class="chip">Training plan</span><span class="chip">Internship program</span><span class="chip">Weekly campaign reviews</span></div></div>
     </div>
   </div>
 </section>
@@ -590,7 +656,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
         <div class="job"><span class="when">Nov 2019 – Mar 2020</span><h3>Business Development Manager, Hello Sayarwon</h3>
           <ul><li>Market insight and strategy for Pacific Andaman, CMHL and AIA Myanmar</li></ul></div>
         <div class="job"><span class="when">Oct 2017 – Oct 2019</span><h3>Business Development Manager, Piyawasa</h3>
-          <ul><li>Built an influencer network of 800+ creators; campaigns for Unilever, Telenor and KFC</li></ul></div>
+          <ul><li>Built an influencer network of 800+ creators; campaigns for Unilever, Telenor, KFC, GenXT and Wall Street English</li><li>Eight showcased campaigns: 10.5M combined reach at a CPE as low as $0.007 (<a href="#influencers">see above</a>)</li></ul></div>
       </div>
     </div>
     <aside>
@@ -632,4 +698,9 @@ document.querySelectorAll('.copy').forEach(b=>{
   });
 });
 function sel(b){const s=b.previousElementSibling;const r=document.createRange();r.selectNodeContents(s);const w=getSelection();w.removeAllRanges();w.addRange(r);b.textContent='Selected'}
+
+(()=>{const els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e));})();
 </script>
