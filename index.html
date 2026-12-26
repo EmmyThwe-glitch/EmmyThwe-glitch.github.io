@@ -330,6 +330,33 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
 .vs div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px;font-size:.82rem;color:var(--muted)}
 .vs b{font-family:var(--display);font-size:1.7rem;color:var(--ink);line-height:1}
 .vs em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--red);letter-spacing:.04em}
+
+/* FACEBOOK BEFORE / AFTER */
+.fbx-cmp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fbx-c{background:var(--surface);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:grid;gap:6px;align-content:start}
+.fbx-c .lab{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fbx-c .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fbx-c .old{font-family:var(--display);font-size:1.7rem;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.fbx-c .new{font-family:var(--display);font-size:2.6rem;font-weight:900;color:var(--red);line-height:1}
+.fbx-c .x{font-family:var(--mono);font-size:.78rem;background:var(--sky-soft);color:var(--ink);border-radius:999px;padding:3px 9px}
+.fbx-c p{font-size:.86rem;color:var(--muted)}
+.fbx-years{margin-top:18px;background:var(--surface);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);display:grid;gap:10px}
+.fbx-years .yr{display:grid;grid-template-columns:52px 1fr 80px;gap:12px;align-items:center;font-size:.85rem}
+.fbx-years .yr b{font-family:var(--mono);font-size:.8rem}
+.fbx-years .bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.fbx-years .bar i{display:block;height:100%;border-radius:999px;background:var(--sky)}
+.fbx-years .yr:last-child .bar i{background:var(--red)}
+.fbx-years .yr span{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fbx-gal{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.fbx-side{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start}
+.fbx-side h3{font-size:1.2rem;display:flex;justify-content:space-between;align-items:center}
+.fbx-side h3 em{font-style:normal;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;padding:4px 8px;border-radius:6px;background:var(--line);color:var(--ink)}
+.fbx-side.now h3 em{background:var(--red);color:#fff}
+.fbx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fbx-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.fbx-side ul{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem;display:grid;gap:5px}
+@media (max-width:960px){.fbx-cmp{grid-template-columns:1fr 1fr}.fbx-gal{grid-template-columns:1fr}}
+@media (max-width:480px){.fbx-cmp{grid-template-columns:1fr}.fbx-years .yr{grid-template-columns:44px 1fr 64px}}
 </style>
 
 <nav class="nav" aria-label="Sections">
@@ -337,6 +364,7 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
     <a class="brand" href="#top">Emmy <b>Thwe</b></a>
     <ul>
       <li><a class="l" href="#work">Results</a></li>
+      <li><a class="l" href="#facebook">Facebook</a></li>
       <li><a class="l" href="#brand">Brand</a></li>
       <li><a class="l" href="#content">Content</a></li>
       <li><a class="l" href="#cases">Case studies</a></li>
@@ -441,6 +469,37 @@ footer{padding-block:24px;font-size:.82rem;color:var(--muted)}
     </div>
     
     <p class="note">Monthly bookings, January 2024 vs. January 2026. Each card uses its own scale.</p>
+  </div>
+</section>
+
+<section id="facebook">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label red">Facebook · June – December, 2023 vs 2026</span>
+      <h2>Facebook, before and after</h2>
+      <p>I joined Flymya in January 2024. To compare like with like, these figures cover the same seven months (June to December) of each year, for Facebook posts only, from Meta Business Suite.</p>
+    </div>
+    <div class="fbx-cmp rv">
+      <div class="fbx-c"><span class="lab">Posts published</span><div class="row"><span class="old">202</span><span class="new">484</span><span class="x">2.4×</span></div><p>A daily content engine instead of ad-hoc posting.</p></div>
+      <div class="fbx-c"><span class="lab">Likes &amp; reactions</span><div class="row"><span class="old">36.6K</span><span class="new">98.4K</span><span class="x">2.7×</span></div><p>Across all Facebook posts in the period.</p></div>
+      <div class="fbx-c"><span class="lab">Carousel posts</span><div class="row"><span class="old">43</span><span class="new">109</span><span class="x">2.5×</span></div><p>Multi-image stories that guide a trip step by step.</p></div>
+      <div class="fbx-c"><span class="lab">Top 6 posts that were paid ads</span><div class="row"><span class="old">6 of 6</span><span class="new">0 of 6</span></div><p>In 2026 the best performers were organic travel stories.</p></div>
+    </div>
+    <div class="fbx-years rv" aria-label="Facebook likes and reactions, June to December each year">
+      <span class="label">Likes &amp; reactions, June – December each year</span>
+      <div class="yr"><b>2023</b><div class="bar"><i style="width:37%"></i></div><span>36.6K</span></div><div class="yr"><b>2024</b><div class="bar"><i style="width:72%"></i></div><span>70.8K</span></div><div class="yr"><b>2025</b><div class="bar"><i style="width:68%"></i></div><span>67.2K</span></div><div class="yr"><b>2026</b><div class="bar"><i style="width:100%"></i></div><span>98.4K</span></div>
+    </div>
+    <div class="fbx-gal">
+      <div class="fbx-side rv"><h3>Before I joined <em>2023</em></h3>
+        <div class="fbx-grid"><img src="img/fb-then/2023-announcement.jpg" alt="Flymya Facebook post from 2023: Important announcement graphic" loading="lazy"><img src="img/fb-then/2023-bangkok-hotels.jpg" alt="Flymya Facebook post from 2023: Bangkok hotel discount list" loading="lazy"><img src="img/fb-then/2023-christmas-bazaar.jpg" alt="Flymya Facebook post from 2023: Christmas Bazaar retail booth" loading="lazy"><img src="img/fb-then/2023-ninja-van.jpg" alt="Flymya Facebook post from 2023: partnership announcement" loading="lazy"></div>
+        <ul><li>Template graphics: text lists, stock photos, a contact bar on every post</li><li>Mostly announcements and price lists</li><li>The best-performing posts were paid airline ads</li></ul>
+      </div>
+      <div class="fbx-side now rv"><h3>Since I joined <em>2026</em></h3>
+        <div class="fbx-grid"><img src="img/post-budget.jpg" alt="Flymya Facebook post from 2026: budget travel in the app" loading="lazy"><img src="img/post-hotel-longstay.jpg" alt="Flymya Facebook post from 2026: hotel long stay" loading="lazy"><img src="img/post-loyalty-coupon.jpg" alt="Flymya Facebook post from 2026: loyalty coupons" loading="lazy"><img src="img/post-kbzpay.jpg" alt="Flymya Facebook post from 2026: Flymya inside KBZPay" loading="lazy"></div>
+        <ul><li>One sky-blue and yellow system, Burmese-first, with real people and the app on screen</li><li>Daily content pillars: travel tips, routes, loyalty, destinations</li><li>Organic destination stories, carousels and reels lead engagement</li></ul>
+      </div>
+    </div>
+    <p class="note">Reach for older posts is no longer available in Meta Business Suite, so the comparison uses posts and reactions. Page-level reach grew from 5M to 85M over my first two years (Flymya internal reporting).</p>
   </div>
 </section>
 
